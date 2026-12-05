@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="SmartToolBox offers free online calculators, word counter, image compressor and useful everyday tools.">
+<title>SmartToolBox - Free Online Tools</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fc;color:#17233b}
+header{background:#142b52;color:white;padding:28px 16px;text-align:center}
+header h1{margin:0;font-size:30px}
+header p{color:#d4e3ff}
+main{max-width:950px;margin:25px auto;padding:0 15px}
+.intro{text-align:center;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}
+.card{background:white;border-radius:15px;padding:19px;box-shadow:0 3px 14px #17233b12}
+.card h2{font-size:19px;margin-top:0;color:#174b91}
+input,select,button{width:100%;padding:12px;margin:7px 0;border:1px solid #ccd5e3;border-radius:8px;font-size:15px}
+button{background:#1765c1;color:white;border:0;font-weight:bold;cursor:pointer}
+button:hover{background:#104c94}
+.result{background:#edf5ff;padding:10px;border-radius:8px;min-height:40px;margin-top:8px;overflow-wrap:anywhere}
+footer{text-align:center;padding:25px;color:#66738a}
+.small{font-size:13px;color:#66738a}
+</style>
+</head>
+<body>
+<header>
+<h1>🧰 SmartToolBox</h1>
+<p>Free, Simple & Useful Online Tools</p>
+</header>
+<main>
+<div class="intro">
+<h2>All Your Everyday Tools in One Place</h2>
+<p>Choose a tool and use it for free.</p>
+</div>
+<div class="grid">
+
+<section class="card">
+<h2>🎂 Age Calculator</h2>
+<label>Date of birth</label>
+<input type="date" id="dob">
+<button onclick="ageCalc()">Calculate Age</button>
+<div class="result" id="ageResult">Your age will appear here.</div>
+</section>
+
+<section class="card">
+<h2>📊 Percentage Calculator</h2>
+<input type="number" id="part" placeholder="Enter obtained number">
+<input type="number" id="total" placeholder="Enter total number">
+<button onclick="percentage()">Calculate</button>
+<div class="result" id="percentResult">Your result will appear here.</div>
+</section>
+
+<section class="card">
+<h2>📝 Word Counter</h2>
+<textarea id="words" rows="4" placeholder="Type or paste your text here..." style="width:100%;padding:10px;border:1px solid #ccd5e3;border-radius:8px"></textarea>
+<button onclick="wordCount()">Count Words</button>
+<div class="result" id="wordResult">Word and character count will appear here.</div>
+</section>
+
+<section class="card">
+<h2>⚖️ BMI Calculator</h2>
+<input type="number" id="weight" placeholder="Weight in kg">
+<input type="number" id="height" placeholder="Height in cm">
+<button onclick="bmiCalc()">Calculate BMI</button>
+<div class="result" id="bmiResult">Your BMI will appear here.</div>
+<p class="small">BMI is a general screening measure, not a medical diagnosis.</p>
+</section>
+
+<section class="card">
+<h2>🔄 Unit Converter</h2>
+<input type="number" id="unitValue" placeholder="Enter value">
+<select id="unitType">
+<option value="km">Kilometres to miles</option>
+<option value="mile">Miles to kilometres</option>
+<option value="kg">Kilograms to pounds</option>
+<option value="lb">Pounds to kilograms</option>
+<option value="cm">Centimetres to inches</option>
+<option value="inch">Inches to centimetres</option>
+</select>
+<button onclick="convert()">Convert</button>
+<div class="result" id="unitResult">Converted result will appear here.</div>
+</section>
+
+<section class="card">
+<h2>🖼️ Image Compressor</h2>
+<input type="file" id="imageFile" accept="image/*">
+<label>Output quality</label>
+<input type="range" id="quality" min="20" max="95" value="70">
+<button onclick="compressImage()">Compress Image</button>
+<div class="result" id="imageResult">Choose an image to compress.</div>
+<a id="download" style="display:none" download="compressed-image.jpg">Download compressed image</a>
+</section>
+
+</div>
+</main>
+<footer>
+<p>© 2026 SmartToolBox. All rights reserved.</p>
+<p>Free online tools made simple.</p>
+</footer>
+
+<script>
+function ageCalc(){
+ const d=document.getElementById('dob').value;
+ if(!d){ageResult.textContent='Please select your birth date.';return}
+ const birth=new Date(d+'T00:00:00'),now=new Date();
+ if(birth>now){ageResult.textContent='Birth date cannot be in the future.';return}
+ let y=now.getFullYear()-birth.getFullYear();
+ let m=now.getMonth()-birth.getMonth();
+ let day=now.getDate()-birth.getDate();
+ if(day<0){m--;day+=new Date(now.getFullYear(),now.getMonth(),0).getDate()}
+ if(m<0){y--;m+=12}
+ ageResult.textContent=`${y} years, ${m} months and ${day} days`;
+}
+function percentage(){
+ const a=Number(part.value),b=Number(total.value);
+ percentResult.textContent=total.value!==''&&b!==0&&part.value!==''?(a/b*100).toFixed(2)+'%':'Enter valid numbers. Total cannot be zero.';
+}
+function wordCount(){
+ const t=words.value.trim();
+ const count=t?t.split(/\s+/).length:0;
+ wordResult.textContent=`Words: ${count} | Characters: ${words.value.length} | Characters without spaces: ${words.value.replace(/\s/g,'').length}`;
+}
+function bmiCalc(){
+ const w=Number(weight.value),h=Number(height.value)/100;
+ if(w<=0||h<=0){bmiResult.textContent='Enter a valid weight and height.';return}
+ bmiResult.textContent='BMI: '+(w/(h*h)).toFixed(1);
+}
+function convert(){
+ const v=Number(unitValue.value);
+ if(unitValue.value===''||!Number.isFinite(v)){unitResult.textContent='Enter a valid number.';return}
+ const types={km:[0.621371,'miles'],mile:[1.60934,'km'],kg:[2.20462,'lb'],lb:[0.453592,'kg'],cm:[0.393701,'inches'],inch:[2.54,'cm']};
+ const [factor,label]=types[unitType.value];
+ unitResult.textContent=(v*factor).toFixed(3)+' '+label;
+}
+function compressImage(){
+ const file=imageFile.files[0];
+ if(!file){imageResult.textContent='Please choose an image first.';return}
+ if(!file.type.startsWith('image/')){imageResult.textContent='Please choose a valid image.';return}
+ const reader=new FileReader();
+ reader.onload=e=>{
+ const img=new Image();
+ img.onload=()=>{
+ const max=2000,scale=Math.min(1,max/Math.max(img.width,img.height));
+ const canvas=document.createElement('canvas');
+ canvas.width=Math.round(img.width*scale);
+ canvas.height=Math.round(img.height*scale);
+ canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+ canvas.toBlob(blob=>{
+ if(!blob){imageResult.textContent='Could not compress this image.';return}
+ const url=URL.createObjectURL(blob);
+ download.href=url;download.style.display='block';
+ imageResult.textContent=`Original: ${(file.size/1024).toFixed(1)} KB | Compressed: ${(blob.size/1024).toFixed(1)} KB`;
+ },'image/jpeg',Number(quality.value)/100);
+ };
+ img.onerror=()=>imageResult.textContent='Could not read this image.';
+ img.src=e.target.result;
+ };
+ reader.readAsDataURL(file);
+}
+</script>
+</body>
+</html>
