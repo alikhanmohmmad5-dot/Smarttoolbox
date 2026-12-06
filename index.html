@@ -1,166 +1,762 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
- <meta name="google-site-verification" content="XGi5f8C-bY-kEKWsm7Er73pYA5WjK6-qiI1rKhaZVLc" />
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="SmartToolBox offers free online calculators, word counter, image compressor and useful everyday tools.">
-<title>SmartToolBox - Free Online Tools</title>
+<title>SmartToolBox – Free Online Tools: Calculators, Image, PDF, Text &amp; QR Tools</title>
+<meta name="description" content="SmartToolBox offers 30+ free online tools that run in your browser: calculators, image compressor and resizer, PDF merge and split, QR code and password generators, text and unit converters.">
+<meta name="theme-color" content="#4f46e5">
+<meta name="robots" content="index, follow, max-image-preview:large">
+
+<!-- ===== KEEP: Google Search Console verification =====
+     Replace the content value with YOUR existing code from your old index.html. -->
+<meta name="google-site-verification" content="PASTE_YOUR_EXISTING_VERIFICATION_CODE_HERE">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SmartToolBox">
+<meta property="og:title" content="SmartToolBox – Free Online Tools">
+<meta property="og:description" content="Calculators, image, PDF, text, QR and password tools. Free, private and fast.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Cpath d='M18 24h28v22H18zM26 24v-6h12v6' fill='none' stroke='white' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<!-- Canonical URL and og:url are set automatically from the page's real address (see script). -->
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"SmartToolBox","description":"Free online tools that run in your browser.","inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Are the tools free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every tool on SmartToolBox is free to use and needs no account."}},
+{"@type":"Question","name":"Are my files uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Images, PDFs and text are processed inside your browser and never leave your device."}},
+{"@type":"Question","name":"Does it work on mobile?","acceptedAnswer":{"@type":"Answer","text":"Yes. The layout adapts to phones, tablets and desktops, and supports dark mode."}},
+{"@type":"Question","name":"How do I find a tool quickly?","acceptedAnswer":{"@type":"Answer","text":"Use the search box in the header, or press the slash key, and type what you need."}}]}</script>
+
+<!-- Apply saved theme before paint (no flash) -->
+<script>(function(){try{var t=localStorage.getItem('stb-theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+
 <style>
+/* ===== Design tokens ===== */
+:root{--bg:#f5f6fb;--surface:#fff;--surface-2:#eef0f8;--text:#14172b;--muted:#575d78;--border:#dfe2ee;--primary:#4f46e5;--on-primary:#fff;--ok:#15803d;--danger:#b91c1c;--radius:16px;--shadow:0 1px 2px rgba(20,23,43,.06),0 8px 24px rgba(20,23,43,.07);color-scheme:light}
+[data-theme=dark]{--bg:#0d0f1e;--surface:#171a30;--surface-2:#20244a;--text:#eef0fb;--muted:#a9afcb;--border:#2b3057;--primary:#8b93ff;--on-primary:#0d0f1e;--ok:#4ade80;--danger:#f87171;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f7fc;color:#17233b}
-header{background:#142b52;color:white;padding:28px 16px;text-align:center}
-header h1{margin:0;font-size:30px}
-header p{color:#d4e3ff}
-main{max-width:950px;margin:25px auto;padding:0 15px}
-.intro{text-align:center;margin-bottom:22px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}
-.card{background:white;border-radius:15px;padding:19px;box-shadow:0 3px 14px #17233b12}
-.card h2{font-size:19px;margin-top:0;color:#174b91}
-input,select,button{width:100%;padding:12px;margin:7px 0;border:1px solid #ccd5e3;border-radius:8px;font-size:15px}
-button{background:#1765c1;color:white;border:0;font-weight:bold;cursor:pointer}
-button:hover{background:#104c94}
-.result{background:#edf5ff;padding:10px;border-radius:8px;min-height:40px;margin-top:8px;overflow-wrap:anywhere}
-footer{text-align:center;padding:25px;color:#66738a}
-.small{font-size:13px;color:#66738a}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
+[hidden]{display:none!important}
+a{color:var(--primary)}
+h1,h2,h3{line-height:1.25;margin:0 0 .5em}
+img{max-width:100%}
+:focus-visible{outline:3px solid var(--primary);outline-offset:2px;border-radius:6px}
+.container{width:100%;max-width:1160px;margin:0 auto;padding:0 18px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:8px;background:var(--primary);color:var(--on-primary);padding:8px 14px;border-radius:8px;z-index:100}
+.skip:focus{left:8px}
+.muted{color:var(--muted)}
+/* Header */
+.site-header{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--border)}
+.hdr{display:flex;align-items:center;gap:10px;padding:10px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.2rem;color:var(--text);text-decoration:none;margin-right:auto}
+.brand svg{width:34px;height:34px}
+.search{flex:1 1 100%;order:5;position:relative}
+.search input{width:100%;padding:11px 14px 11px 40px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text);font:inherit}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted)}
+.icon-btn{width:42px;height:42px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;font-size:1.1rem;display:inline-grid;place-items:center}
+.nav{display:none;flex-basis:100%;order:4;flex-direction:column;gap:4px;padding:6px 0}
+.nav.open{display:flex}
+.nav a,.nav .navbtn{padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--text);font:inherit;font-weight:600;background:none;border:0;cursor:pointer;text-align:left}
+.nav a:hover,.nav .navbtn:hover,.nav a[aria-current=page]{background:var(--surface-2)}
+.dd-menu{display:none;flex-direction:column;padding-left:12px}
+.dd.open .dd-menu{display:flex}
+@media (min-width:860px){
+ .burger{display:none}
+ .nav{display:flex;flex-direction:row;flex-basis:auto;order:2;padding:0;align-items:center;margin-right:auto}
+ .search{flex:0 1 340px;order:3}
+ .brand{margin-right:12px}
+ .hdr{flex-wrap:nowrap}
+ .dd{position:relative}
+ .dd-menu{position:absolute;top:100%;left:0;min-width:210px;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);padding:6px;z-index:60}
+}
+/* Buttons & forms */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 18px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn:hover{filter:brightness(.96)}
+.btn.primary{background:var(--primary);color:var(--on-primary);border-color:transparent}
+.btn.sm{padding:6px 12px;font-size:.9rem;border-radius:10px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.field label,.lbl{font-weight:600;font-size:.92rem}
+.field small{color:var(--muted)}
+.field :is(input,select,textarea):not([type=checkbox]):not([type=range]):not([type=color]):not([type=file]){width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);font:inherit}
+textarea{resize:vertical;min-height:110px}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+input[type=range]{width:100%;accent-color:var(--primary)}
+input[type=color]{width:100%;height:46px;border:1px solid var(--border);border-radius:10px;background:var(--surface);padding:3px}
+.checks{display:flex;flex-wrap:wrap;gap:8px 20px;margin:8px 0 12px}
+.checks label{display:inline-flex;gap:8px;align-items:center;cursor:pointer}
+.checks input{width:18px;height:18px;accent-color:var(--primary)}
+.grid2{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.panel{background:var(--surface-2);border-radius:14px;padding:16px}
+.panel h3{font-size:1.02rem}
+.err{color:var(--danger);font-weight:600}
+.ok{color:var(--ok);font-weight:600}
+/* Hero & sections */
+.hero{background:linear-gradient(135deg,#3730a3,#6d28d9 60%,#0e7490);color:#fff;padding:46px 0 52px}
+.hero h1{font-size:clamp(1.9rem,5vw,3.1rem);margin-bottom:.4em}
+.hero p{font-size:1.1rem;max-width:640px}
+.hero .btn.primary{background:#fff;color:#3730a3}
+.hero .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;padding:0;list-style:none}
+.badges li{background:rgba(255,255,255,.16);padding:6px 14px;border-radius:999px;font-size:.92rem}
+.block{padding:34px 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 20px}
+.chip{padding:8px 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;font:inherit;font-weight:600}
+.chip[aria-pressed=true]{background:var(--primary);color:var(--on-primary);border-color:transparent}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.tcard{display:flex;gap:14px;padding:16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);text-decoration:none;color:var(--text);transition:transform .15s,box-shadow .15s}
+.tcard:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.ticon{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:1.5rem;background:var(--surface-2)}
+.tcard h3{font-size:1.05rem;margin:0 0 2px}
+.tcard p{margin:0;color:var(--muted);font-size:.92rem}
+.tag{display:inline-block;margin-top:6px;font-size:.75rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.empty{padding:30px;text-align:center;color:var(--muted);background:var(--surface);border:1px dashed var(--border);border-radius:var(--radius)}
+/* Tool page */
+.crumbs{font-size:.9rem;margin:18px 0 10px;color:var(--muted)}
+.crumbs a{color:var(--muted)}
+.tool-head{display:flex;gap:16px;align-items:center;margin-bottom:16px}
+.tool-head h1{font-size:clamp(1.5rem,4vw,2.1rem);margin:0}
+.tool-head p{margin:2px 0 0;color:var(--muted)}
+.tool-body{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.help{margin:26px 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.stats>div{background:var(--surface-2);border-radius:12px;padding:12px 14px}
+.stats dt{font-size:.8rem;color:var(--muted);font-weight:600}
+.stats dd{margin:2px 0 0;font-weight:800;font-size:1.15rem;word-break:break-word}
+.stats .big{grid-column:1/-1;background:var(--primary)}
+.stats .big dt,.stats .big dd{color:var(--on-primary)}
+.stats .big dd{font-size:1.6rem}
+.bar{display:flex;height:12px;border-radius:99px;overflow:hidden;background:#f59e0b;margin:8px 0}
+.bar span{background:var(--primary)}
+.meter{height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden;margin:6px 0}
+.meter>span{display:block;height:100%;transition:width .2s}
+.out-box{background:var(--surface-2);border-radius:12px;padding:14px;word-break:break-all;font-size:1.2rem;min-height:3.2rem}
+.calc-in{width:100%;padding:14px;font-size:1.5rem;text-align:right;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);margin-bottom:6px}
+.calc-sub{min-height:1.4em;text-align:right;color:var(--muted);margin-bottom:10px}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:420px;margin:0 auto}
+.keys button{padding:14px 0;font-size:1.1rem;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);cursor:pointer;font-family:inherit}
+.keys .k-op{background:var(--surface);font-weight:700}
+.keys .k-fn{font-size:.98rem}
+.keys .k-eq{background:var(--primary);color:var(--on-primary);border-color:transparent;font-weight:800}
+.drop{display:block;position:relative;border:2px dashed var(--border);border-radius:14px;padding:28px 16px;text-align:center;cursor:pointer;background:var(--surface-2);margin-bottom:14px}
+.drop.over,.drop:focus-within{border-color:var(--primary)}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.files{list-style:none;margin:12px 0;padding:0;display:grid;gap:8px}
+.files li{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--surface-2);border-radius:10px;padding:8px 12px}
+.files .fname{display:flex;align-items:center;gap:10px;min-width:0;word-break:break-all}
+.files .fname img{width:40px;height:40px;object-fit:cover;border-radius:6px}
+.files .acts{display:flex;gap:6px;flex:none}
+.preview{margin:14px 0;text-align:center;background:repeating-conic-gradient(#8883 0 25%,transparent 0 50%) 0 0/20px 20px;border-radius:12px;padding:10px}
+.preview img,.preview canvas{max-width:100%;max-height:420px;height:auto}
+/* Videos & guides */
+.vgrid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.vcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.vthumb{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;background:linear-gradient(135deg,#3730a3,#0e7490);cursor:pointer;overflow:hidden}
+.vthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.play{position:absolute;inset:0;margin:auto;width:60px;height:60px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;display:grid;place-items:center;font-size:1.4rem}
+.vcard iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+.vbody{padding:12px 16px 16px}
+.vbody h3{font-size:1.02rem;margin:0 0 6px}
+.guides{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.guide{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
+.guide ol{padding-left:20px;margin:8px 0 14px}
+details.faq{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 16px;margin-bottom:10px}
+details.faq summary{cursor:pointer;font-weight:700}
+.site-footer{margin-top:40px;background:var(--surface);border-top:1px solid var(--border);padding:34px 0 20px}
+.fgrid{display:grid;gap:26px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.site-footer h2{font-size:1rem}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.site-footer a{color:var(--muted)}
+.copy{margin-top:26px;padding-top:16px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;color:var(--muted);font-size:.9rem}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);background:#111827;color:#fff;padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:200;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%)}
 </style>
 </head>
 <body>
-<header>
-<h1>🧰 SmartToolBox</h1>
-<p>Free, Simple & Useful Online Tools</p>
+<a href="#main" class="skip" id="skip">Skip to main content</a>
+
+<header class="site-header">
+ <div class="container hdr">
+  <a class="brand" href="#/" aria-label="SmartToolBox home">
+   <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#4f46e5"/><path d="M18 24h28v22H18zM26 24v-6h12v6" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg>
+   SmartToolBox
+  </a>
+  <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch to dark mode" aria-pressed="false">🌙</button>
+  <button class="icon-btn burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">☰</button>
+  <nav class="nav" id="nav" aria-label="Main">
+   <a href="#/" data-nav="home">Home</a>
+   <div class="dd" id="dd">
+    <button class="navbtn" id="ddBtn" type="button" aria-expanded="false" aria-controls="ddMenu">Categories ▾</button>
+    <div class="dd-menu" id="ddMenu"></div>
+   </div>
+   <a href="#/videos" data-nav="videos">Videos &amp; Tutorials</a>
+   <a href="#/about" data-nav="about">About</a>
+  </nav>
+  <div class="search" role="search">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+   <label for="q" class="sr-only">Search tools</label>
+   <input id="q" type="search" placeholder="Search tools… (press / )" autocomplete="off">
+  </div>
+ </div>
 </header>
-<main>
-<div class="intro">
-<h2>All Your Everyday Tools in One Place</h2>
-<p>Choose a tool and use it for free.</p>
-</div>
-<div class="grid">
 
-<section class="card">
-<h2>🎂 Age Calculator</h2>
-<label>Date of birth</label>
-<input type="date" id="dob">
-<button onclick="ageCalc()">Calculate Age</button>
-<div class="result" id="ageResult">Your age will appear here.</div>
-</section>
+<main id="main" tabindex="-1">
+ <!-- HOME -->
+ <div id="view-home">
+  <section class="hero"><div class="container">
+   <h1>Free online tools that just work</h1>
+   <p>Calculators, image and PDF utilities, text tools, converters, QR codes and more. Fast, private and free, with no sign-up.</p>
+   <div class="btn-row"><a class="btn primary" href="#tools">Browse all tools</a><a class="btn ghost" href="#/videos">Videos &amp; tutorials</a></div>
+   <ul class="badges"><li id="countBadge">30+ tools</li><li>🔒 Files never leave your device</li><li>📱 Works on any screen</li><li>🌙 Dark mode</li></ul>
+  </div></section>
+  <section class="block" id="tools" aria-labelledby="tools-h"><div class="container">
+   <h2 id="tools-h">All tools</h2>
+   <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+   <p class="muted" id="resultCount" aria-live="polite"></p>
+   <div class="grid" id="toolGrid"></div>
+  </div></section>
+  <section class="block" aria-labelledby="g-h"><div class="container">
+   <h2 id="g-h">Popular guides</h2><div class="guides" id="homeGuides"></div>
+   <p><a href="#/videos">See all videos &amp; tutorials →</a></p>
+  </div></section>
+  <section class="block" aria-labelledby="faq-h"><div class="container">
+   <h2 id="faq-h">Frequently asked questions</h2>
+   <details class="faq"><summary>Are the tools free?</summary><p>Yes. Every tool on SmartToolBox is free to use and needs no account.</p></details>
+   <details class="faq"><summary>Are my files uploaded to a server?</summary><p>No. Images, PDFs and text are processed inside your browser and never leave your device.</p></details>
+   <details class="faq"><summary>Does it work on mobile?</summary><p>Yes. The layout adapts to phones, tablets and desktops, and supports dark mode.</p></details>
+   <details class="faq"><summary>How do I find a tool quickly?</summary><p>Use the search box in the header, or press the slash key, and type what you need.</p></details>
+  </div></section>
+ </div>
 
-<section class="card">
-<h2>📊 Percentage Calculator</h2>
-<input type="number" id="part" placeholder="Enter obtained number">
-<input type="number" id="total" placeholder="Enter total number">
-<button onclick="percentage()">Calculate</button>
-<div class="result" id="percentResult">Your result will appear here.</div>
-</section>
+ <!-- TOOL PAGE -->
+ <div id="view-tool" hidden><div class="container">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Home</a> › <a id="crumbCat" href="#/">Tools</a> › <span id="crumbName"></span></nav>
+  <div class="tool-head"><span class="ticon" id="toolIcon" aria-hidden="true"></span><div><h1 id="toolTitle" tabindex="-1"></h1><p id="toolDesc"></p></div></div>
+  <div class="tool-body" id="toolRoot"></div>
+  <section class="help" aria-labelledby="how-h"><h2 id="how-h">How to use</h2><p id="toolHelp"></p></section>
+  <section aria-labelledby="rel-h"><h2 id="rel-h">More tools like this</h2><div class="grid" id="toolRelated"></div></section>
+ </div></div>
 
-<section class="card">
-<h2>📝 Word Counter</h2>
-<textarea id="words" rows="4" placeholder="Type or paste your text here..." style="width:100%;padding:10px;border:1px solid #ccd5e3;border-radius:8px"></textarea>
-<button onclick="wordCount()">Count Words</button>
-<div class="result" id="wordResult">Word and character count will appear here.</div>
-</section>
+ <!-- VIDEOS & TUTORIALS -->
+ <div id="view-videos" hidden><div class="container block">
+  <h1>Videos &amp; Tutorials</h1>
+  <p class="muted">Thumbnails load first; the YouTube player (privacy-enhanced mode) loads only when you press play.</p>
+  <section class="panel" aria-labelledby="addv-h" style="margin:18px 0">
+   <h2 id="addv-h" style="font-size:1.1rem">Add a YouTube video</h2>
+   <div class="grid2">
+    <div class="field"><label for="v-url">YouTube link</label><input id="v-url" type="url" placeholder="https://www.youtube.com/watch?v=…"></div>
+    <div class="field"><label for="v-title">Title (optional)</label><input id="v-title" type="text" maxlength="90" placeholder="My tutorial"></div>
+   </div>
+   <button class="btn primary" id="v-add" type="button">Add video</button>
+   <p class="muted" style="margin-bottom:0"><small>Videos you add are saved in this browser only. To show videos to every visitor, add them to the <code>VIDEOS</code> list in the code.</small></p>
+  </section>
+  <div class="vgrid" id="vgrid"></div>
+  <h2 style="margin-top:34px">Step-by-step guides</h2>
+  <div class="guides" id="allGuides"></div>
+ </div></div>
 
-<section class="card">
-<h2>⚖️ BMI Calculator</h2>
-<input type="number" id="weight" placeholder="Weight in kg">
-<input type="number" id="height" placeholder="Height in cm">
-<button onclick="bmiCalc()">Calculate BMI</button>
-<div class="result" id="bmiResult">Your BMI will appear here.</div>
-<p class="small">BMI is a general screening measure, not a medical diagnosis.</p>
-</section>
-
-<section class="card">
-<h2>🔄 Unit Converter</h2>
-<input type="number" id="unitValue" placeholder="Enter value">
-<select id="unitType">
-<option value="km">Kilometres to miles</option>
-<option value="mile">Miles to kilometres</option>
-<option value="kg">Kilograms to pounds</option>
-<option value="lb">Pounds to kilograms</option>
-<option value="cm">Centimetres to inches</option>
-<option value="inch">Inches to centimetres</option>
-</select>
-<button onclick="convert()">Convert</button>
-<div class="result" id="unitResult">Converted result will appear here.</div>
-</section>
-
-<section class="card">
-<h2>🖼️ Image Compressor</h2>
-<input type="file" id="imageFile" accept="image/*">
-<label>Output quality</label>
-<input type="range" id="quality" min="20" max="95" value="70">
-<button onclick="compressImage()">Compress Image</button>
-<div class="result" id="imageResult">Choose an image to compress.</div>
-<a id="download" style="display:none" download="compressed-image.jpg">Download compressed image</a>
-</section>
-
-</div>
+ <!-- ABOUT -->
+ <div id="view-about" hidden><div class="container block" style="max-width:800px">
+  <h1>About SmartToolBox</h1>
+  <p>SmartToolBox is a collection of free, practical online tools. Everything runs in your browser, so there is nothing to install and no account to create.</p>
+  <h2>Privacy</h2>
+  <p>Your text, images and PDFs are processed locally and are not uploaded. The PDF and QR tools load small open-source libraries from the jsDelivr CDN the first time you open them. YouTube thumbnails and players load from YouTube only on the Videos page. Your theme choice and any videos you add are stored in your browser's local storage.</p>
+  <h2>Accuracy</h2>
+  <p>Calculators are provided for general information. Health, finance and tax results are estimates and not professional advice.</p>
+ </div></div>
 </main>
-<footer>
-<p>© 2026 SmartToolBox. All rights reserved.</p>
-<p>Free online tools made simple.</p>
-</footer>
+
+<footer class="site-footer"><div class="container">
+ <div class="fgrid">
+  <div><h2>SmartToolBox</h2><p class="muted">Free, fast and private online tools for everyday tasks.</p></div>
+  <div><h2>Categories</h2><ul id="footCats"></ul></div>
+  <div><h2>Resources</h2><ul><li><a href="#/videos">Videos &amp; tutorials</a></li><li><a href="#/about">About &amp; privacy</a></li><li><a href="#tools">All tools</a></li></ul></div>
+ </div>
+ <div class="copy"><span>© <span id="yr"></span> SmartToolBox. All rights reserved.</span><a href="#main" id="toTop">Back to top ↑</a></div>
+</div></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:20px;text-align:center">SmartToolBox needs JavaScript to run its tools. Please enable JavaScript.</p></noscript>
 
 <script>
-function ageCalc(){
- const d=document.getElementById('dob').value;
- if(!d){ageResult.textContent='Please select your birth date.';return}
- const birth=new Date(d+'T00:00:00'),now=new Date();
- if(birth>now){ageResult.textContent='Birth date cannot be in the future.';return}
- let y=now.getFullYear()-birth.getFullYear();
- let m=now.getMonth()-birth.getMonth();
- let day=now.getDate()-birth.getDate();
- if(day<0){m--;day+=new Date(now.getFullYear(),now.getMonth(),0).getDate()}
- if(m<0){y--;m+=12}
- ageResult.textContent=`${y} years, ${m} months and ${day} days`;
-}
-function percentage(){
- const a=Number(part.value),b=Number(total.value);
- percentResult.textContent=total.value!==''&&b!==0&&part.value!==''?(a/b*100).toFixed(2)+'%':'Enter valid numbers. Total cannot be zero.';
-}
-function wordCount(){
- const t=words.value.trim();
- const count=t?t.split(/\s+/).length:0;
- wordResult.textContent=`Words: ${count} | Characters: ${words.value.length} | Characters without spaces: ${words.value.replace(/\s/g,'').length}`;
-}
-function bmiCalc(){
- const w=Number(weight.value),h=Number(height.value)/100;
- if(w<=0||h<=0){bmiResult.textContent='Enter a valid weight and height.';return}
- bmiResult.textContent='BMI: '+(w/(h*h)).toFixed(1);
-}
-function convert(){
- const v=Number(unitValue.value);
- if(unitValue.value===''||!Number.isFinite(v)){unitResult.textContent='Enter a valid number.';return}
- const types={km:[0.621371,'miles'],mile:[1.60934,'km'],kg:[2.20462,'lb'],lb:[0.453592,'kg'],cm:[0.393701,'inches'],inch:[2.54,'cm']};
- const [factor,label]=types[unitType.value];
- unitResult.textContent=(v*factor).toFixed(3)+' '+label;
-}
-function compressImage(){
- const file=imageFile.files[0];
- if(!file){imageResult.textContent='Please choose an image first.';return}
- if(!file.type.startsWith('image/')){imageResult.textContent='Please choose a valid image.';return}
- const reader=new FileReader();
- reader.onload=e=>{
- const img=new Image();
- img.onload=()=>{
- const max=2000,scale=Math.min(1,max/Math.max(img.width,img.height));
- const canvas=document.createElement('canvas');
- canvas.width=Math.round(img.width*scale);
- canvas.height=Math.round(img.height*scale);
- canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
- canvas.toBlob(blob=>{
- if(!blob){imageResult.textContent='Could not compress this image.';return}
- const url=URL.createObjectURL(blob);
- download.href=url;download.style.display='block';
- imageResult.textContent=`Original: ${(file.size/1024).toFixed(1)} KB | Compressed: ${(blob.size/1024).toFixed(1)} KB`;
- },'image/jpeg',Number(quality.value)/100);
- };
- img.onerror=()=>imageResult.textContent='Could not read this image.';
- img.src=e.target.result;
- };
- reader.readAsDataURL(file);
-}
+(function(){
+'use strict';
+/* ================= CORE HELPERS ================= */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let tmr;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tmr);tmr=setTimeout(()=>t.classList.remove('show'),2300)};
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const copyText=async t=>{try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(_){}a.remove()}toast('Copied to clipboard')};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy],[data-copy-text]');if(!b)return;if(b.dataset.copyText!==undefined){copyText(b.dataset.copyText);return}const t=$(b.dataset.copy);if(t)copyText('value'in t?t.value:t.textContent)});
+const urls=[];const mkUrl=b=>{const u=URL.createObjectURL(b);urls.push(u);return u};
+const download=(blob,name)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+const scriptCache={};
+const loadScript=u=>scriptCache[u]||(scriptCache[u]=new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.async=true;s.onload=ok;s.onerror=()=>{delete scriptCache[u];s.remove();no(new Error('Could not load a helper library. Check your internet connection and try again.'))};document.head.appendChild(s)}));
+const busy=async(b,fn)=>{const t=b.textContent;b.disabled=true;b.textContent='Working…';try{await fn()}catch(e){toast(e.message||'Something went wrong')}finally{b.disabled=false;b.textContent=t}};
+const bytes=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(2)+' MB';
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const pd=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');return m?new Date(+m[1],+m[2]-1,+m[3]):null};
+const rnd=n=>{const lim=Math.floor(4294967296/n)*n,a=new Uint32Array(1);do{crypto.getRandomValues(a)}while(a[0]>=lim);return a[0]%n};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---- Form builders ---- */
+const NUM='type="number" inputmode="decimal" step="any"';
+const fld=(id,l,a='',h='')=>`<div class="field"><label for="${id}">${l}</label><input id="${id}" ${/type=/.test(a)?a:'type="text" '+a}>${h?`<small>${h}</small>`:''}</div>`;
+const area=(id,l,a='',r=6)=>`<div class="field"><label for="${id}">${l}</label><textarea id="${id}" rows="${r}" ${a}></textarea></div>`;
+const sel=(id,l,o)=>`<div class="field"><label for="${id}">${l}</label><select id="${id}">${o.map(x=>{const[v,t]=Array.isArray(x)?x:[x,x];return`<option value="${esc(v)}">${esc(t)}</option>`}).join('')}</select></div>`;
+const chk=(id,l,on)=>`<label><input type="checkbox" id="${id}"${on?' checked':''}> ${l}</label>`;
+const btn=(id,l,c='')=>`<button type="button" class="btn ${c}" id="${id}">${l}</button>`;
+const st=rows=>'<dl class="stats">'+rows.map(r=>`<div${r[2]?' class="big"':''}><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('')+'</dl>';
+const val=(el,id)=>$('#'+id,el).value;
+const num=(el,id)=>{const v=$('#'+id,el).value;return v===''?NaN:parseFloat(v)};
+const out=(el,id,h)=>{$('#'+id,el).innerHTML=h};
+const live=(el,fn)=>{el.addEventListener('input',fn);el.addEventListener('change',fn);fn()};
+const money=n=>isFinite(n)?n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
+const fmtN=n=>isFinite(n)?(Math.abs(n)>=1e15||(n!==0&&Math.abs(n)<1e-6)?n.toExponential(6):(+n.toPrecision(10)).toLocaleString('en-US',{maximumFractionDigits:10})):'—';
+
+/* ---- Image helpers ---- */
+const dz=(id,acc,multi)=>`<label class="drop" for="${id}" id="${id}-z"><input type="file" id="${id}" accept="${acc}"${multi?' multiple':''}><span><strong>Choose ${multi?'files':'a file'}</strong> or drag &amp; drop here</span></label>`;
+const bindDrop=(el,id,cb)=>{const i=$('#'+id,el),z=$('#'+id+'-z',el);i.addEventListener('change',()=>{cb([...i.files]);i.value=''});['dragenter','dragover'].forEach(v=>z.addEventListener(v,e=>{e.preventDefault();z.classList.add('over')}));['dragleave','drop'].forEach(v=>z.addEventListener(v,e=>{e.preventDefault();z.classList.remove('over')}));z.addEventListener('drop',e=>cb([...e.dataTransfer.files]))};
+const loadImg=f=>new Promise((ok,no)=>{const u=mkUrl(f),im=new Image();im.onload=()=>ok({im,u});im.onerror=()=>no(new Error('Could not read "'+f.name+'" as an image'));im.src=u});
+const toBlob=(c,t,q)=>new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('Could not create the image')),t,q));
+const EXT={'image/jpeg':'jpg','image/png':'png','image/webp':'webp'};
+const baseName=n=>n.replace(/\.[^.]+$/,'');
+const drawC=(im,w,h,t)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');if(t==='image/jpeg'){x.fillStyle='#fff';x.fillRect(0,0,w,h)}x.drawImage(im,0,0,w,h);return c};
+const resBlock=id=>`<div id="${id}" hidden><div class="preview"><img alt="Result preview"></div><p aria-live="polite"></p><a class="btn primary">Download</a></div>`;
+const showRes=(el,id,blob,name,info)=>{const r=$('#'+id,el);r.hidden=false;const u=mkUrl(blob);$('img',r).src=u;$('p',r).innerHTML=info;const a=$('a',r);a.href=u;a.download=name};
+const pickImg=(el,id,cb)=>bindDrop(el,id,async fs=>{const f=fs.find(x=>x.type.startsWith('image/'));if(!f)return toast('Please choose an image file');try{cb(await loadImg(f),f)}catch(e){toast(e.message)}});
+
+/* ---- PDF helpers ---- */
+const pdfLib=()=>loadScript('https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js').then(()=>{if(!window.PDFLib)throw new Error('PDF library failed to load');return window.PDFLib});
+const reorder=(ul,items,label,thumb,cb)=>{const paint=()=>{ul.innerHTML=items.map((it,i)=>`<li><span class="fname">${thumb?`<img src="${thumb(it)}" alt="">`:''}${esc(label(it))}</span><span class="acts"><button type="button" class="btn sm" data-a="u" data-i="${i}" aria-label="Move up"${i?'':' disabled'}>↑</button><button type="button" class="btn sm" data-a="d" data-i="${i}" aria-label="Move down"${i<items.length-1?'':' disabled'}>↓</button><button type="button" class="btn sm" data-a="x" data-i="${i}" aria-label="Remove">✕</button></span></li>`).join('');if(cb)cb()};ul.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const i=+b.dataset.i,a=b.dataset.a;if(a==='x')items.splice(i,1);else{const j=a==='u'?i-1:i+1;[items[i],items[j]]=[items[j],items[i]]}paint()});paint();return paint};
+
+/* ================= TOOL REGISTRY ================= */
+const CATS={calc:['Calculators','🧮','#4f46e5'],text:['Text Tools','✍️','#0891b2'],conv:['Converters','🔄','#d97706'],image:['Image Tools','🖼️','#db2777'],pdf:['PDF Utilities','📄','#dc2626'],gen:['Generators','⚡','#16a34a']};
+const TOOLS=[];const BY={};
+const T=(id,cat,icon,name,desc,kw,help,render)=>{const t={id,cat,icon,name,desc,kw,help,render};TOOLS.push(t);BY[id]=t};
+
+/* ---------- CALCULATORS ---------- */
+function evalExpr(src,deg){
+ const s=src.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/π/g,'pi').replace(/√/g,'sqrt').toLowerCase();let i=0;
+ const peek=()=>{while(s[i]===' ')i++;return s[i]};const fail=m=>{throw new Error(m||'Invalid expression')};
+ const fact=n=>{if(n<0||n!==Math.floor(n)||n>170)fail('Factorial needs an integer 0–170');let r=1;for(let k=2;k<=n;k++)r*=k;return r};
+ const expr=()=>{let v=term();for(;;){const c=peek();if(c==='+'){i++;v+=term()}else if(c==='-'){i++;v-=term()}else return v}};
+ const term=()=>{let v=unary();for(;;){const c=peek();if(c==='*'){i++;v*=unary()}else if(c==='/'){i++;v/=unary()}else if(c&&(c==='('||/[a-z]/.test(c)))v*=power();else return v}};
+ const unary=()=>{const c=peek();if(c==='-'){i++;return -unary()}if(c==='+'){i++;return unary()}return power()};
+ const power=()=>{const b=postfix();if(peek()==='^'){i++;return Math.pow(b,unary())}return b};
+ const postfix=()=>{let v=primary();for(;;){const c=peek();if(c==='!'){i++;v=fact(v)}else if(c==='%'){i++;v/=100}else return v}};
+ const close=()=>{if(peek()===')')i++;else if(i<s.length)fail('Missing )')};
+ const primary=()=>{const c=peek();if(c===undefined)fail('Incomplete expression');
+  if(c==='('){i++;const v=expr();close();return v}
+  let m=/^(\d+\.?\d*|\.\d+)/.exec(s.slice(i));if(m){i+=m[0].length;return parseFloat(m[0])}
+  m=/^[a-z]+/.exec(s.slice(i));if(!m)fail('Unexpected "'+c+'"');const n=m[0];i+=n.length;
+  if(n==='pi')return Math.PI;if(n==='e')return Math.E;
+  if(peek()!=='(')fail('Use '+n+'( )');i++;const a=expr();close();const r=deg?Math.PI/180:1;
+  const F={sin:x=>Math.sin(x*r),cos:x=>Math.cos(x*r),tan:x=>Math.tan(x*r),asin:x=>Math.asin(x)/r,acos:x=>Math.acos(x)/r,atan:x=>Math.atan(x)/r,log:Math.log10,ln:Math.log,sqrt:Math.sqrt,abs:Math.abs};
+  if(!F[n])fail('Unknown function "'+n+'"');return F[n](a)};
+ const v=expr();peek();if(i<s.length)fail('Unexpected "'+s[i]+'"');if(!isFinite(v))fail('Math error');return v}
+
+T('scientific-calculator','calc','🧮','Scientific Calculator','Brackets, powers, roots, trig and logs.','math sin cos tan log sqrt arithmetic','Type an expression or tap the keys, then press = or Enter. Supports + − × ÷ ^ ! % ( ) and sin, cos, tan, asin, acos, atan, log, ln, sqrt, abs, π and e. Use the Deg/Rad key to switch angle mode.',el=>{
+ const K=[['AC','clear','k-fn','All clear'],['(','(','k-op'],[')',')','k-op'],['⌫','back','k-fn','Backspace'],['sin','sin(','k-fn'],['cos','cos(','k-fn'],['tan','tan(','k-fn'],['÷','÷','k-op','Divide'],['log','log(','k-fn'],['ln','ln(','k-fn'],['√','sqrt(','k-fn','Square root'],['×','×','k-op','Multiply'],['7','7',''],['8','8',''],['9','9',''],['−','-','k-op','Minus'],['4','4',''],['5','5',''],['6','6',''],['+','+','k-op','Plus'],['1','1',''],['2','2',''],['3','3',''],['^','^','k-op','Power'],['0','0',''],['.','.',''],['π','π','k-fn','Pi'],['=','eq','k-eq','Equals'],['e','e','k-fn'],['!','!','k-fn','Factorial'],['%','%','k-fn','Percent'],['Deg','deg','k-fn','Toggle degrees or radians']];
+ let deg=true,done=false;
+ el.innerHTML=`<label for="ci" class="sr-only">Expression</label><input id="ci" class="calc-in mono" autocomplete="off" spellcheck="false" placeholder="0"><div class="calc-sub" id="cs" aria-live="polite"></div><div class="keys">${K.map(k=>`<button type="button" class="${k[2]}" data-k="${esc(k[1])}"${k[3]?` aria-label="${k[3]}"`:''}>${k[0]}</button>`).join('')}</div>`;
+ const i=$('#ci',el),s=$('#cs',el),db=$('[data-k=deg]',el);
+ const eq=()=>{if(!i.value.trim())return;try{const v=evalExpr(i.value,deg);s.textContent=i.value+' =';i.value=String(Math.abs(v)<1e-12?0:parseFloat(v.toPrecision(12)));done=true}catch(e){s.textContent=e.message}};
+ el.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;
+  if(k==='clear'){i.value='';s.textContent='';done=false}else if(k==='back'){i.value=i.value.slice(0,-1);done=false}else if(k==='eq')eq();
+  else if(k==='deg'){deg=!deg;db.textContent=deg?'Deg':'Rad';s.textContent='Angle mode: '+(deg?'degrees':'radians')}
+  else{if(done&&/^[0-9.(πe]|^[a-z]/.test(k))i.value='';done=false;i.value+=k}});
+ i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();eq()}});i.addEventListener('input',()=>{done=false});
+});
+
+T('percentage-calculator','calc','％','Percentage Calculator','Percent of, percent of total and percent change.','percent percentage increase decrease change','Fill in the two numbers in any panel; the answer updates as you type.',el=>{
+ el.innerHTML=`<div class="grid2"><div class="panel"><h3>What is X% of Y?</h3>${fld('a1','Percentage (%)',NUM)}${fld('b1','Of value',NUM)}<div class="out-box" id="r1">—</div></div>
+ <div class="panel"><h3>X is what % of Y?</h3>${fld('a2','Value X',NUM)}${fld('b2','Total Y',NUM)}<div class="out-box" id="r2">—</div></div>
+ <div class="panel"><h3>% change from X to Y</h3>${fld('a3','From (X)',NUM)}${fld('b3','To (Y)',NUM)}<div class="out-box" id="r3">—</div></div></div>`;
+ live(el,()=>{const g=id=>num(el,id);out(el,'r1',fmtN(g('a1')*g('b1')/100));out(el,'r2',g('b2')?fmtN(g('a2')/g('b2')*100)+' %':'—');out(el,'r3',g('a3')?fmtN((g('b3')-g('a3'))/Math.abs(g('a3'))*100)+' %':'—')});
+});
+
+T('bmi-calculator','calc','⚖️','BMI Calculator','Body mass index with metric or imperial units.','bmi weight height health body mass','Choose units, enter height and weight. BMI is a general screening number and not medical advice.',el=>{
+ el.innerHTML=sel('u','Units',[['m','Metric (cm, kg)'],['i','Imperial (ft/in, lb)']])+`<div id="mm" class="grid2">${fld('cm','Height (cm)',NUM)}${fld('kg','Weight (kg)',NUM)}</div><div id="ii" class="grid2" hidden>${fld('ft','Height (ft)',NUM)}${fld('inch','Height (in)',NUM)}${fld('lb','Weight (lb)',NUM)}</div><div id="r"></div>`;
+ live(el,()=>{const im=val(el,'u')==='i';$('#mm',el).hidden=im;$('#ii',el).hidden=!im;
+  const h=im?(num(el,'ft')*12+(num(el,'inch')||0))*0.0254:num(el,'cm')/100,w=im?num(el,'lb')*0.45359237:num(el,'kg');
+  if(!(h>0&&w>0)){out(el,'r','<p class="muted">Enter your height and weight.</p>');return}
+  const b=w/(h*h),c=b<18.5?'Underweight':b<25?'Normal weight':b<30?'Overweight':'Obesity';
+  const cv=x=>im?(x/0.45359237).toFixed(1)+' lb':x.toFixed(1)+' kg';
+  out(el,'r',st([['Your BMI',b.toFixed(1)+' – '+c,1],['Healthy weight range',cv(18.5*h*h)+' – '+cv(24.9*h*h)]]))});
+});
+
+T('age-calculator','calc','🎂','Age Calculator','Exact age in years, months and days.','age birthday date of birth years','Enter a date of birth. Change the "Age at date" field to calculate age on another day.',el=>{
+ el.innerHTML=fld('b','Date of birth','type="date" max="'+today()+'"')+fld('o','Age at date','type="date" value="'+today()+'"')+'<div id="r"></div>';
+ live(el,()=>{const b=pd(val(el,'b')),o=pd(val(el,'o'));if(!b||!o||o<b){out(el,'r','<p class="muted">Enter a valid birth date on or before the "age at" date.</p>');return}
+  let y=o.getFullYear()-b.getFullYear(),m=o.getMonth()-b.getMonth(),d=o.getDate()-b.getDate();if(d<0){m--;d+=new Date(o.getFullYear(),o.getMonth(),0).getDate()}if(m<0){y--;m+=12}
+  const n=new Date(o.getFullYear(),b.getMonth(),b.getDate());if(n<o)n.setFullYear(o.getFullYear()+1);
+  out(el,'r',st([['Age',`${y} years, ${m} months, ${d} days`,1],['Total days lived',Math.round((o-b)/864e5).toLocaleString()],['Born on a',b.toLocaleDateString(undefined,{weekday:'long'})],['Next birthday in',Math.round((n-o)/864e5)+' days']]))});
+});
+
+T('date-difference-calculator','calc','📅','Date Difference Calculator','Days, weeks and weekdays between two dates.','date difference days between weeks calendar','Pick a start and end date to see the gap in years, months, days, weeks and weekdays.',el=>{
+ el.innerHTML=`<div class="grid2">${fld('a','Start date','type="date" value="'+today()+'"')}${fld('b','End date','type="date" value="'+today()+'"')}</div><div id="r"></div>`;
+ live(el,()=>{let a=pd(val(el,'a')),b=pd(val(el,'b'));if(!a||!b){out(el,'r','<p class="muted">Choose both dates.</p>');return}if(b<a)[a,b]=[b,a];
+  let y=b.getFullYear()-a.getFullYear(),m=b.getMonth()-a.getMonth(),d=b.getDate()-a.getDate();if(d<0){m--;d+=new Date(b.getFullYear(),b.getMonth(),0).getDate()}if(m<0){y--;m+=12}
+  const days=Math.round((b-a)/864e5);let w=0;for(const x=new Date(a);x<b;x.setDate(x.getDate()+1)){const k=x.getDay();if(k&&k<6)w++}
+  out(el,'r',st([['Difference',`${y} years, ${m} months, ${d} days`,1],['Total days',days.toLocaleString()],['Weeks',Math.floor(days/7)+' wk '+days%7+' d'],['Weekdays (end excluded)',w.toLocaleString()]]))});
+});
+
+T('emi-calculator','calc','🏦','Loan EMI Calculator','Monthly instalment, total interest and payment.','emi loan mortgage interest instalment finance','Enter the loan amount, yearly interest rate and tenure to see your monthly EMI. Results are estimates.',el=>{
+ el.innerHTML=`<div class="grid2">${fld('p','Loan amount',NUM+' min="0" value="500000"')}${fld('r','Interest rate (% per year)',NUM+' min="0" value="9"')}${fld('t','Tenure',NUM+' min="0" value="5"')}${sel('tu','Tenure unit',[['y','Years'],['m','Months']])}${sel('c','Currency',[['INR','₹ INR'],['USD','$ USD'],['EUR','€ EUR'],['GBP','£ GBP']])}</div><div id="o"></div>`;
+ const cur=(n,c)=>{try{return new Intl.NumberFormat(c==='INR'?'en-IN':'en-US',{style:'currency',currency:c,maximumFractionDigits:2}).format(n)}catch(e){return n.toFixed(2)}};
+ live(el,()=>{const P=num(el,'p'),rate=num(el,'r'),t=num(el,'t'),n=val(el,'tu')==='y'?t*12:t,c=val(el,'c');
+  if(!(P>0&&n>0&&rate>=0)){out(el,'o','<p class="muted">Enter valid amount, rate and tenure.</p>');return}
+  const r=rate/1200,emi=r===0?P/n:P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1),tot=emi*n,pp=Math.round(P/tot*100);
+  out(el,'o',st([['Monthly EMI',cur(emi,c),1],['Total interest',cur(tot-P,c)],['Total payment',cur(tot,c)]])+`<div class="bar" role="img" aria-label="Principal ${pp}%, interest ${100-pp}%"><span style="width:${pp}%"></span></div><small class="muted">Principal ${pp}% · Interest ${100-pp}%</small>`)});
+});
+
+T('gst-calculator','calc','🧾','GST / Sales Tax Calculator','Add or remove tax from an amount.','gst vat sales tax inclusive exclusive','Enter an amount and tax rate. Choose whether to add tax or extract it from a tax-inclusive price.',el=>{
+ el.innerHTML=`<div class="grid2">${fld('a','Amount',NUM+' min="0"')}${fld('r','Tax rate (%)',NUM+' min="0" value="18"')}${sel('m','Mode',[['add','Add tax to amount'],['rem','Remove tax (amount includes tax)']])}</div><div id="o"></div>`;
+ live(el,()=>{const a=num(el,'a'),r=num(el,'r');if(!(a>=0&&r>=0)){out(el,'o','<p class="muted">Enter an amount and rate.</p>');return}
+  const add=val(el,'m')==='add',net=add?a:a*100/(100+r),tax=add?a*r/100:a-net;
+  out(el,'o',st([['Total (incl. tax)',money(net+tax),1],['Net amount',money(net)],['Tax',money(tax)],['CGST / SGST (each)',money(tax/2)]]))});
+});
+
+T('discount-calculator','calc','🏷️','Discount Calculator','Final price and savings after discounts.','discount sale price off savings coupon','Enter the original price and discount. Add a second discount if a coupon stacks on the first.',el=>{
+ el.innerHTML=`<div class="grid2">${fld('p','Original price',NUM+' min="0"')}${fld('d1','Discount (%)',NUM+' min="0" max="100" value="20"')}${fld('d2','Extra discount (%) – optional',NUM+' min="0" max="100"')}</div><div id="o"></div>`;
+ live(el,()=>{const p=num(el,'p'),d1=num(el,'d1')||0,d2=num(el,'d2')||0;if(!(p>=0)){out(el,'o','<p class="muted">Enter the original price.</p>');return}
+  const f=p*(1-d1/100)*(1-d2/100);out(el,'o',st([['Final price',money(f),1],['You save',money(p-f)],['Total discount',(p?(p-f)/p*100:0).toFixed(2)+' %']]))});
+});
+
+/* ---------- TEXT TOOLS ---------- */
+T('word-counter','text','🔢','Word Counter','Words, characters, sentences and reading time.','word count characters sentences reading time text length','Type or paste text; counts update instantly.',el=>{
+ el.innerHTML=area('t','Your text','placeholder="Start typing or paste text…"',8)+`<div id="o"></div><div class="btn-row">${btn('cp','Copy text','sm').replace('type="button"','type="button" data-copy="#t"')}${btn('cl','Clear','sm')}</div>`;
+ $('#cl',el).onclick=()=>{$('#t',el).value='';calc()};
+ const calc=()=>{const t=val(el,'t'),w=t.trim()?t.trim().split(/\s+/).length:0,sec=w/200*60;
+  out(el,'o',st([['Words',w],['Characters',t.length],['No spaces',t.replace(/\s/g,'').length],['Sentences',t.split(/[.!?]+/).filter(x=>x.trim()).length],['Paragraphs',t.split(/\n\s*\n/).filter(x=>x.trim()).length],['Reading time',w?(sec<60?Math.max(1,Math.round(sec))+' sec':Math.round(sec/60)+' min'):'0'],['Speaking time',w?Math.max(1,Math.round(w/130))+' min':'0']]))};
+ el.addEventListener('input',calc);calc();
+});
+
+T('case-converter','text','🔠','Case Converter','UPPER, lower, Title, camelCase, snake_case and more.','uppercase lowercase title case camel snake kebab pascal','Paste text, then press a button to convert it. The result replaces the text; copy it when ready.',el=>{
+ const words=s=>s.replace(/([a-z\d])([A-Z])/g,'$1 $2').match(/[\p{L}\p{N}]+/gu)||[];const cap=x=>x.charAt(0).toUpperCase()+x.slice(1).toLowerCase();
+ const ln=f=>s=>s.split('\n').map(f).join('\n');
+ const C={'UPPER CASE':s=>s.toUpperCase(),'lower case':s=>s.toLowerCase(),'Title Case':s=>s.toLowerCase().replace(/(^|[\s\-_(])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()),'Sentence case':s=>s.toLowerCase().replace(/(^\s*|[.!?]\s+|\n\s*)(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()),'camelCase':ln(l=>words(l).map((x,i)=>i?cap(x):x.toLowerCase()).join('')),'PascalCase':ln(l=>words(l).map(cap).join('')),'snake_case':ln(l=>words(l).map(x=>x.toLowerCase()).join('_')),'kebab-case':ln(l=>words(l).map(x=>x.toLowerCase()).join('-'))};
+ el.innerHTML=area('t','Your text','',7)+'<div class="btn-row">'+Object.keys(C).map(k=>`<button type="button" class="btn sm" data-c="${k}">${k}</button>`).join('')+`<button type="button" class="btn sm primary" data-copy="#t">Copy</button></div>`;
+ el.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){const t=$('#t',el);t.value=C[b.dataset.c](t.value)}});
+});
+
+T('text-line-tools','text','📋','Line Sorter & Duplicate Remover','Sort, reverse, dedupe and clean lines of text.','remove duplicate lines sort alphabetical reverse shuffle trim empty','Paste one item per line, then choose an action. The result appears below.',el=>{
+ const ops={dedupe:(l,ci)=>{const s=new Set();return l.filter(x=>{const k=ci?x.toLowerCase():x;if(s.has(k))return false;s.add(k);return true})},az:l=>[...l].sort((a,b)=>a.localeCompare(b)),za:l=>[...l].sort((a,b)=>b.localeCompare(a)),rev:l=>[...l].reverse(),empty:l=>l.filter(x=>x.trim()),trim:l=>l.map(x=>x.trim()),shuf:l=>shuffle([...l]),num:l=>l.map((x,i)=>(i+1)+'. '+x)};
+ const names=[['dedupe','Remove duplicates'],['az','Sort A→Z'],['za','Sort Z→A'],['rev','Reverse'],['empty','Remove empty lines'],['trim','Trim spaces'],['shuf','Shuffle'],['num','Number lines']];
+ el.innerHTML=area('i','Input (one item per line)','',7)+`<div class="checks">${chk('ci','Ignore case when removing duplicates')}</div><div class="btn-row">${names.map(n=>`<button type="button" class="btn sm" data-o="${n[0]}">${n[1]}</button>`).join('')}</div>`+area('o','Result','readonly',7)+`<p id="s" class="muted" aria-live="polite"></p><button type="button" class="btn primary" data-copy="#o">Copy result</button>`;
+ el.addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;const l=val(el,'i').split(/\r?\n/),r=ops[b.dataset.o](l,$('#ci',el).checked);$('#o',el).value=r.join('\n');$('#s',el).textContent=l.length+' lines → '+r.length+' lines'});
+});
+
+T('lorem-ipsum-generator','text','📝','Lorem Ipsum Generator','Placeholder text by paragraphs, sentences or words.','lorem ipsum placeholder dummy text filler','Choose how much text you need, press Generate, then copy it.',el=>{
+ const W='lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim ad minim veniam quis nostrud exercitation ullamco laboris nisi aliquip ex ea commodo consequat duis aute irure in reprehenderit voluptate velit esse cillum fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt culpa qui officia deserunt mollit anim id est laborum'.split(' ');
+ const w=n=>Array.from({length:n},()=>W[rnd(W.length)]);const sent=()=>{const a=w(8+rnd(9)).join(' ');return a[0].toUpperCase()+a.slice(1)+'.'};
+ el.innerHTML=`<div class="grid2">${fld('n','Amount',NUM+' min="1" max="200" value="3"')}${sel('u','Unit',[['p','Paragraphs'],['s','Sentences'],['w','Words']])}</div><div class="checks">${chk('st','Start with "Lorem ipsum dolor sit amet"',1)}</div><div class="btn-row">${btn('g','Generate','primary')}<button type="button" class="btn" data-copy="#o">Copy</button></div>`+area('o','Result','readonly',10);
+ const gen=()=>{const n=Math.min(200,Math.max(1,parseInt(val(el,'n'))||1)),u=val(el,'u');let r;
+  if(u==='w')r=w(n).join(' ');else if(u==='s')r=Array.from({length:n},sent).join(' ');else r=Array.from({length:n},()=>Array.from({length:4+rnd(4)},sent).join(' ')).join('\n\n');
+  if($('#st',el).checked)r='Lorem ipsum dolor sit amet'+(u==='w'?' ':', ')+r.charAt(0).toLowerCase()+r.slice(1);$('#o',el).value=r};
+ $('#g',el).onclick=gen;gen();
+});
+
+T('base64-encoder-decoder','text','🔐','Base64 Encoder / Decoder','Encode or decode text with Base64 (UTF-8 safe).','base64 encode decode utf-8 text','Paste text and press Encode, or paste Base64 and press Decode.',el=>{
+ el.innerHTML=area('i','Input','',6)+`<div class="btn-row">${btn('e','Encode','primary')}${btn('d','Decode')}<button type="button" class="btn" data-copy="#o">Copy result</button></div>`+area('o','Result','readonly',6)+'<p id="m" class="err" role="alert"></p>';
+ $('#e',el).onclick=()=>{$('#m',el).textContent='';let b='';new TextEncoder().encode(val(el,'i')).forEach(x=>b+=String.fromCharCode(x));$('#o',el).value=btoa(b)};
+ $('#d',el).onclick=()=>{$('#m',el).textContent='';try{let s=val(el,'i').replace(/\s/g,'').replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const b=atob(s);$('#o',el).value=new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(b,c=>c.charCodeAt(0)))}catch(e){$('#m',el).textContent='This is not valid Base64 text.'}};
+});
+
+T('url-encoder-decoder','text','🔗','URL Encoder / Decoder','Percent-encode or decode URLs and query strings.','url encode decode percent query string','Paste a URL or text and press Encode or Decode.',el=>{
+ el.innerHTML=area('i','Input','',5)+`<div class="btn-row">${btn('e','Encode','primary')}${btn('d','Decode')}<button type="button" class="btn" data-copy="#o">Copy result</button></div>`+area('o','Result','readonly',5)+'<p id="m" class="err" role="alert"></p>';
+ $('#e',el).onclick=()=>{$('#m',el).textContent='';$('#o',el).value=encodeURIComponent(val(el,'i'))};
+ $('#d',el).onclick=()=>{$('#m',el).textContent='';try{$('#o',el).value=decodeURIComponent(val(el,'i').replace(/\+/g,' '))}catch(e){$('#m',el).textContent='This text is not valid URL encoding.'}};
+});
+
+T('json-formatter','text','{ }','JSON Formatter & Validator','Pretty-print, minify and validate JSON.','json format beautify minify validate pretty','Paste JSON and choose an action. Errors are shown with the reason.',el=>{
+ el.innerHTML=area('i','JSON input','class="mono" spellcheck="false"',9)+`<div class="btn-row">${btn('f2','Format (2 spaces)','primary')}${btn('f4','Format (4 spaces)')}${btn('mn','Minify')}${btn('va','Validate')}<button type="button" class="btn" data-copy="#i">Copy</button></div><p id="m" role="status"></p>`;
+ const run=(sp)=>{const m=$('#m',el);try{const o=JSON.parse(val(el,'i'));if(sp!==null)$('#i',el).value=JSON.stringify(o,null,sp);m.className='ok';m.textContent='✓ Valid JSON'}catch(e){m.className='err';m.textContent='Invalid JSON: '+e.message}};
+ $('#f2',el).onclick=()=>run(2);$('#f4',el).onclick=()=>run(4);$('#mn',el).onclick=()=>run(0);$('#va',el).onclick=()=>run(null);
+});
+
+/* ---------- CONVERTERS ---------- */
+const UN={Length:[['Meter',1],['Kilometer',1000],['Centimeter',.01],['Millimeter',.001],['Mile',1609.344],['Yard',.9144],['Foot',.3048],['Inch',.0254],['Nautical mile',1852]],
+ Mass:[['Kilogram',1],['Gram',.001],['Milligram',1e-6],['Tonne',1000],['Pound',.45359237],['Ounce',.028349523125],['Stone',6.35029318]],
+ Temperature:[['Celsius'],['Fahrenheit'],['Kelvin']],
+ Area:[['Square meter',1],['Square kilometer',1e6],['Hectare',1e4],['Acre',4046.8564224],['Square foot',.09290304],['Square inch',.00064516],['Square yard',.83612736],['Square mile',2589988.110336]],
+ Volume:[['Liter',1],['Milliliter',.001],['Cubic meter',1000],['US gallon',3.785411784],['US quart',.946352946],['US pint',.473176473],['US cup',.2365882365],['US fluid ounce',.0295735295625],['Tablespoon (US)',.01478676478125],['Teaspoon (US)',.00492892159375],['Imperial gallon',4.54609]],
+ Speed:[['Meter/second',1],['Kilometer/hour',1/3.6],['Mile/hour',.44704],['Knot',1852/3600],['Foot/second',.3048]],
+ Time:[['Second',1],['Millisecond',.001],['Minute',60],['Hour',3600],['Day',86400],['Week',604800],['Month (avg)',2629800],['Year',31557600]],
+ 'Digital storage':[['Bit',.125],['Byte',1],['Kilobyte (KB)',1e3],['Megabyte (MB)',1e6],['Gigabyte (GB)',1e9],['Terabyte (TB)',1e12],['Kibibyte (KiB)',1024],['Mebibyte (MiB)',1048576],['Gibibyte (GiB)',1073741824]]};
+T('unit-converter','conv','📐','Unit Converter','Length, weight, temperature, area, volume, speed, time and data.','unit convert length weight temperature kg lb miles km celsius fahrenheit','Pick a category, enter a value and choose the units. Use ⇄ to swap them.',el=>{
+ el.innerHTML=`<div class="grid2">${sel('c','Category',Object.keys(UN))}${fld('v','Value',NUM+' value="1"')}</div><div class="grid2">${sel('f','From',[])}${sel('t','To',[])}</div>${btn('sw','⇄ Swap','sm')}<div class="stats" id="o"></div>`;
+ const fill=()=>{const o=UN[val(el,'c')].map(u=>`<option>${esc(u[0])}</option>`).join('');$('#f',el).innerHTML=o;$('#t',el).innerHTML=o;$('#t',el).selectedIndex=1};
+ const toC=(v,u)=>u==='Celsius'?v:u==='Fahrenheit'?(v-32)*5/9:v-273.15,fromC=(c,u)=>u==='Celsius'?c:u==='Fahrenheit'?c*9/5+32:c+273.15;
+ const calc=()=>{const c=val(el,'c'),v=num(el,'v'),f=val(el,'f'),t=val(el,'t');if(!isFinite(v)){out(el,'o','<div class="big"><dt>Result</dt><dd>—</dd></div>');return}
+  let r;if(c==='Temperature')r=fromC(toC(v,f),t);else{const m=Object.fromEntries(UN[c]);r=v*m[f]/m[t]}
+  out(el,'o',`<div class="big"><dt>${esc(fmtN(v))} ${esc(f)} =</dt><dd>${esc(fmtN(r))} ${esc(t)}</dd></div>`)};
+ el.addEventListener('change',e=>{if(e.target.id==='c')fill();calc()});el.addEventListener('input',calc);
+ $('#sw',el).onclick=()=>{const f=$('#f',el),t=$('#t',el),x=f.value;f.value=t.value;t.value=x;calc()};fill();calc();
+});
+
+T('number-base-converter','conv','💻','Number Base Converter','Binary, octal, decimal, hex and base 36.','binary hex octal decimal base convert number system','Enter a number, choose its base and see it in other bases. Handles very large numbers.',el=>{
+ el.innerHTML=`<div class="grid2">${fld('v','Number','value="255" class="mono"')}${sel('b','Input base',[['2','Binary (2)'],['8','Octal (8)'],['10','Decimal (10)'],['16','Hexadecimal (16)'],['36','Base 36']])}</div><div id="o"></div>`;$('#b',el).value='10';
+ live(el,()=>{let s=val(el,'v').trim().toLowerCase().replace(/[\s_]/g,''),b=+val(el,'b');const pre={2:'0b',8:'0o',16:'0x'}[b];if(pre&&s.startsWith(pre))s=s.slice(2);
+  try{let neg=false;if(s[0]==='-'){neg=true;s=s.slice(1)}if(!s)throw new Error('Enter a number');let n=0n;for(const ch of s){const d=parseInt(ch,36);if(isNaN(d)||d>=b)throw new Error('"'+ch+'" is not valid in base '+b);n=n*BigInt(b)+BigInt(d)}if(neg)n=-n;
+   out(el,'o',st([['Binary',n.toString(2)],['Octal',n.toString(8)],['Decimal',n.toString(10)],['Hexadecimal',n.toString(16).toUpperCase()],['Base 36',n.toString(36).toUpperCase()]]))}catch(e){out(el,'o','<p class="err">'+esc(e.message)+'</p>')}});
+});
+
+T('color-converter','conv','🎨','Color Converter','Convert between HEX, RGB and HSL with a picker.','color colour hex rgb hsl picker contrast','Use the picker or type in any field. Copy the CSS value you need. Contrast ratios help check readability.',el=>{
+ const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
+ const toHsl=(r,g,b)=>{r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn,l=(mx+mn)/2;let h=0,s=0;if(d){s=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;h*=60}return[Math.round(h),Math.round(s*100),Math.round(l*100)]};
+ const toRgb=(h,s,l)=>{s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));return[Math.round(255*f(0)),Math.round(255*f(8)),Math.round(255*f(4))]};
+ const lum=(r,g,b)=>{const f=c=>{c/=255;return c<=.03928?c/12.92:Math.pow((c+.055)/1.055,2.4)};return .2126*f(r)+.7152*f(g)+.0722*f(b)};
+ el.innerHTML=`<div class="grid2">${fld('p','Picker','type="color" value="#4f46e5"')}${fld('hex','HEX','value="#4f46e5" class="mono"')}</div><div class="grid2">${fld('r','R (0–255)',NUM+' min="0" max="255"')}${fld('g','G (0–255)',NUM+' min="0" max="255"')}${fld('b','B (0–255)',NUM+' min="0" max="255"')}</div><div class="grid2">${fld('h','H (0–360)',NUM+' min="0" max="360"')}${fld('s','S (0–100)',NUM+' min="0" max="100"')}${fld('l','L (0–100)',NUM+' min="0" max="100"')}</div><div id="o"></div>`;
+ const hx=(r,g,b)=>'#'+[r,g,b].map(x=>pad(x.toString(16))).join('');
+ const set=(r,g,b,skip)=>{const[h,s,l]=toHsl(r,g,b),H=hx(r,g,b),v={p:H,hex:H,r,g,b,h,s,l};for(const k in v)if(k!==skip&&!(skip==='rgb'&&'rgb'.includes(k))&&!(skip==='hsl'&&'hsl'.includes(k)))$('#'+k,el).value=v[k];
+  const cr=x=>{const a=lum(r,g,b),c=x;return((Math.max(a,c)+.05)/(Math.min(a,c)+.05)).toFixed(2)};
+  out(el,'o',`<div style="height:70px;border-radius:12px;background:${H};border:1px solid var(--border);margin-bottom:12px"></div>`+['HEX|'+H.toUpperCase(),'RGB|rgb('+r+', '+g+', '+b+')','HSL|hsl('+h+', '+s+'%, '+l+'%)'].map(x=>{const[k,t]=x.split('|');return`<div class="btn-row" style="align-items:center"><strong style="width:44px">${k}</strong><code class="mono">${t}</code><button type="button" class="btn sm" data-copy-text="${t}">Copy</button></div>`}).join('')+st([['Contrast on white',cr(1)+':1'],['Contrast on black',cr(0)+':1']]))};
+ el.addEventListener('input',e=>{const id=e.target.id;
+  if(id==='p'||id==='hex'){const m=/^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(e.target.value.trim());if(!m)return;let x=m[1];if(x.length===3)x=x.replace(/./g,'$&$&');set(parseInt(x.slice(0,2),16),parseInt(x.slice(2,4),16),parseInt(x.slice(4,6),16),id)}
+  else if('rgb'.includes(id)&&id.length===1){const r=clamp(num(el,'r')||0,0,255),g=clamp(num(el,'g')||0,0,255),b=clamp(num(el,'b')||0,0,255);set(Math.round(r),Math.round(g),Math.round(b),'rgb')}
+  else if('hsl'.includes(id)&&id.length===1){const[r,g,b]=toRgb(clamp(num(el,'h')||0,0,360),clamp(num(el,'s')||0,0,100),clamp(num(el,'l')||0,0,100));set(r,g,b,'hsl')}});
+ set(79,70,229,'');
+});
+
+T('timestamp-converter','conv','⏱️','Unix Timestamp Converter','Convert Unix timestamps to dates and back.','unix timestamp epoch date time convert','Paste a timestamp (seconds or milliseconds) to see the date, or choose a date to get its timestamp.',el=>{
+ el.innerHTML=`<div class="panel"><strong>Current Unix time</strong><div class="out-box mono" id="now"></div></div><h3 style="margin-top:18px">Timestamp → date</h3>${fld('ts','Unix timestamp',NUM+' value="'+Math.floor(Date.now()/1000)+'"')}<div id="o1"></div><h3>Date → timestamp</h3>${fld('dt','Date and time (your time zone)','type="datetime-local"')}<div id="o2"></div>`;
+ const tick=()=>{$('#now',el).textContent=Math.floor(Date.now()/1000)};tick();const iv=setInterval(tick,1000);
+ live(el,()=>{let v=num(el,'ts');if(isFinite(v)){if(Math.abs(v)<1e11)v*=1000;const d=new Date(v);out(el,'o1',isNaN(d)?'<p class="err">Out of range</p>':st([['Local time',esc(d.toLocaleString())],['UTC',esc(d.toUTCString())],['ISO 8601',esc(d.toISOString())]]))}else out(el,'o1','');
+  const d=new Date(val(el,'dt'));out(el,'o2',val(el,'dt')&&!isNaN(d)?st([['Seconds',Math.floor(d/1000)],['Milliseconds',+d]]):'')});
+ return()=>clearInterval(iv);
+});
+
+T('roman-numeral-converter','conv','🏛️','Roman Numeral Converter','Convert numbers to Roman numerals and back.','roman numerals convert number','Type a number (1–3999) or a Roman numeral; the other box updates.',el=>{
+ const R=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];
+ const to=n=>{let s='';for(const[v,r]of R)while(n>=v){s+=r;n-=v}return s};
+ const from=s=>{s=s.toUpperCase().trim();if(!/^[MDCLXVI]+$/.test(s))return NaN;let n=0,i=0;for(const[v,r]of R)while(s.startsWith(r,i)){n+=v;i+=r.length}return i===s.length&&to(n)===s?n:NaN};
+ el.innerHTML=`<div class="grid2">${fld('n','Number (1–3999)',NUM+' min="1" max="3999" step="1" value="2026"')}${fld('r','Roman numeral','value="" class="mono"')}</div><p id="m" class="err" role="alert"></p>`;
+ const n=$('#n',el),r=$('#r',el),m=$('#m',el);const fromN=()=>{const v=parseInt(n.value,10);m.textContent='';if(v>=1&&v<=3999)r.value=to(v);else{r.value='';if(n.value)m.textContent='Enter a whole number from 1 to 3999.'}};
+ n.addEventListener('input',fromN);r.addEventListener('input',()=>{m.textContent='';if(!r.value.trim()){n.value='';return}const v=from(r.value);if(isNaN(v)){m.textContent='Not a valid Roman numeral.';n.value=''}else n.value=v});fromN();
+});
+
+/* ---------- IMAGE TOOLS ---------- */
+T('image-compressor','image','🗜️','Image Compressor','Shrink JPG, PNG and WebP images in your browser.','image compress reduce size jpg jpeg png webp optimize photo','Choose an image, set the quality (and optional max width), check the size saving, then download.',el=>{
+ let im=null,nm='',osz=0,tok=0,tm;
+ el.innerHTML=dz('f','image/*')+`<div id="ui" hidden><div class="grid2">${sel('fmt','Format',[['image/jpeg','JPEG'],['image/webp','WebP']])}<div class="field"><label for="q">Quality: <output id="qv">75</output>%</label><input type="range" id="q" min="10" max="100" value="75"></div>${fld('mw','Max width (px, optional)',NUM+' min="1"')}</div>${resBlock('res')}</div>`;
+ const run=async()=>{const my=++tok,s=Math.min(1,(parseInt(val(el,'mw'))||1e9)/im.naturalWidth),w=Math.max(1,Math.round(im.naturalWidth*s)),h=Math.max(1,Math.round(im.naturalHeight*s)),t=val(el,'fmt');
+  try{const b=await toBlob(drawC(im,w,h,t),t,val(el,'q')/100);if(my!==tok)return;const p=Math.round((1-b.size/osz)*100);showRes(el,'res',b,baseName(nm)+'-compressed.'+(EXT[b.type]||'jpg'),`${bytes(osz)} → <strong>${bytes(b.size)}</strong> (${w}×${h}) · ${p>=0?'saved '+p+'%':'<span class="err">larger than the original – lower the quality</span>'}`)}catch(e){toast(e.message)}};
+ pickImg(el,'f',(r,f)=>{im=r.im;nm=f.name;osz=f.size;$('#ui',el).hidden=false;run()});
+ el.addEventListener('input',e=>{if(e.target.id==='q')$('#qv',el).textContent=e.target.value;if(im&&e.target.type!=='file'){clearTimeout(tm);tm=setTimeout(run,200)}});
+ el.addEventListener('change',e=>{if(im&&e.target.tagName==='SELECT')run()});
+});
+
+T('image-resizer','image','📏','Image Resizer','Resize images by pixels or percentage.','image resize scale width height pixels dimensions','Choose an image, set a new width or height (aspect ratio can be locked), then press Resize.',el=>{
+ let im=null,nm='',ratio=1;
+ el.innerHTML=dz('f','image/*')+`<div id="ui" hidden><div class="grid2">${fld('w','Width (px)',NUM+' min="1" step="1"')}${fld('h','Height (px)',NUM+' min="1" step="1"')}</div><div class="checks">${chk('lk','Lock aspect ratio',1)}</div><div class="btn-row"><span class="lbl" style="align-self:center">Scale:</span>${[25,50,75,150,200].map(p=>`<button type="button" class="btn sm" data-p="${p}">${p}%</button>`).join('')}</div><div class="grid2">${sel('fmt','Output format',[['image/png','PNG'],['image/jpeg','JPEG'],['image/webp','WebP']])}</div>${btn('go','Resize','primary')}${resBlock('res')}</div>`;
+ pickImg(el,'f',(r,f)=>{im=r.im;nm=f.name;ratio=im.naturalWidth/im.naturalHeight;$('#w',el).value=im.naturalWidth;$('#h',el).value=im.naturalHeight;$('#ui',el).hidden=false});
+ el.addEventListener('input',e=>{if(!im||!$('#lk',el).checked)return;if(e.target.id==='w')$('#h',el).value=Math.max(1,Math.round(val(el,'w')/ratio));if(e.target.id==='h')$('#w',el).value=Math.max(1,Math.round(val(el,'h')*ratio))});
+ el.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b&&im){$('#w',el).value=Math.round(im.naturalWidth*b.dataset.p/100);$('#h',el).value=Math.round(im.naturalHeight*b.dataset.p/100)}});
+ $('#go',el).onclick=function(){busy(this,async()=>{const w=Math.round(num(el,'w')),h=Math.round(num(el,'h'));if(!(w>0&&h>0))throw new Error('Enter a valid width and height');if(w*h>1e8)throw new Error('That size is too large for the browser');const t=val(el,'fmt'),b=await toBlob(drawC(im,w,h,t),t,.92);showRes(el,'res',b,baseName(nm)+'-'+w+'x'+h+'.'+EXT[b.type],`${w}×${h}px · ${bytes(b.size)}`)})};
+});
+
+T('image-converter','image','🔁','Image Format Converter','Convert images between PNG, JPG and WebP.','image convert png jpg jpeg webp format','Choose one or more images, pick the output format and press Convert.',el=>{
+ let files=[];
+ el.innerHTML=dz('f','image/*',1)+`<div class="grid2">${sel('fmt','Convert to',[['image/png','PNG'],['image/jpeg','JPG'],['image/webp','WebP']])}<div class="field"><label for="q">Quality: <output id="qv">90</output>% (JPG/WebP)</label><input type="range" id="q" min="30" max="100" value="90"></div></div><p id="n" class="muted">No images selected.</p>${btn('go','Convert','primary')}<ul class="files" id="out"></ul>`;
+ bindDrop(el,'f',fs=>{files=fs.filter(f=>f.type.startsWith('image/'));$('#n',el).textContent=files.length?files.length+' image(s) selected.':'No images selected.'});
+ el.addEventListener('input',e=>{if(e.target.id==='q')$('#qv',el).textContent=e.target.value});
+ $('#go',el).onclick=function(){busy(this,async()=>{if(!files.length)throw new Error('Choose at least one image');const t=val(el,'fmt'),ul=$('#out',el);ul.innerHTML='';
+  for(const f of files){try{const{im}=await loadImg(f),b=await toBlob(drawC(im,im.naturalWidth,im.naturalHeight,t),t,val(el,'q')/100),u=mkUrl(b),nn=baseName(f.name)+'.'+(EXT[b.type]||'png');
+   ul.insertAdjacentHTML('beforeend',`<li><span class="fname">${esc(nn)} · ${bytes(f.size)} → ${bytes(b.size)}</span><a class="btn sm primary" href="${u}" download="${esc(nn)}">Download</a></li>`)}catch(e){ul.insertAdjacentHTML('beforeend',`<li><span class="err">${esc(e.message)}</span></li>`)}}})};
+});
+
+T('image-rotate-flip','image','🔃','Image Rotate & Flip','Rotate and mirror images, then save them.','image rotate flip mirror turn orientation','Choose an image, use the buttons to rotate or flip, then download the result.',el=>{
+ let im=null,nm='',rot=0,fx=1,fy=1;
+ el.innerHTML=dz('f','image/*')+`<div id="ui" hidden><div class="btn-row">${btn('l','⟲ Rotate left')}${btn('r','⟳ Rotate right')}${btn('h','↔ Flip horizontal')}${btn('v','↕ Flip vertical')}${btn('z','Reset','sm')}</div><div class="grid2">${sel('fmt','Save as',[['image/png','PNG'],['image/jpeg','JPG'],['image/webp','WebP']])}</div><div class="preview"><canvas id="cv" role="img" aria-label="Image preview"></canvas></div>${btn('dl','Download','primary')}</div>`;
+ const cv=$('#cv',el),draw=()=>{const sw=im.naturalWidth,sh=im.naturalHeight,sp=rot%180!==0;cv.width=sp?sh:sw;cv.height=sp?sw:sh;const x=cv.getContext('2d');x.save();x.translate(cv.width/2,cv.height/2);x.rotate(rot*Math.PI/180);x.scale(fx,fy);x.drawImage(im,-sw/2,-sh/2);x.restore()};
+ pickImg(el,'f',(r,f)=>{im=r.im;nm=f.name;rot=0;fx=fy=1;$('#ui',el).hidden=false;draw()});
+ $('#l',el).onclick=()=>{rot=(rot+270)%360;draw()};$('#r',el).onclick=()=>{rot=(rot+90)%360;draw()};$('#h',el).onclick=()=>{fx*=-1;draw()};$('#v',el).onclick=()=>{fy*=-1;draw()};$('#z',el).onclick=()=>{rot=0;fx=fy=1;draw()};
+ $('#dl',el).onclick=function(){busy(this,async()=>{const t=val(el,'fmt');let c=cv;if(t==='image/jpeg'){c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(cv,0,0)}const b=await toBlob(c,t,.92);download(b,baseName(nm)+'-edited.'+EXT[b.type])})};
+});
+
+/* ---------- PDF UTILITIES ---------- */
+T('images-to-pdf','pdf','🖼️','Images to PDF','Combine photos and images into one PDF.','pdf image jpg png convert photos combine','Add images, arrange their order with the arrows, choose a page size and press Create PDF.',el=>{
+ const items=[];
+ el.innerHTML=dz('f','image/*',1)+`<ul class="files" id="ls"></ul><div class="grid2">${sel('sz','Page size',[['fit','Same as image'],['a4','A4'],['letter','US Letter']])}${sel('mg','Margin',[['0','None'],['18','Small'],['36','Normal']])}</div>${btn('go','Create PDF','primary')}`;
+ const paint=reorder($('#ls',el),items,i=>i.name,i=>i.u);
+ bindDrop(el,'f',async fs=>{for(const f of fs.filter(x=>x.type.startsWith('image/'))){try{const r=await loadImg(f);items.push({im:r.im,u:r.u,name:f.name})}catch(e){toast(e.message)}}paint()});
+ $('#go',el).onclick=function(){busy(this,async()=>{if(!items.length)throw new Error('Add at least one image');const{PDFDocument}=await pdfLib(),doc=await PDFDocument.create(),m=+val(el,'mg'),sz=val(el,'sz');
+  for(const it of items){const b=await toBlob(drawC(it.im,it.im.naturalWidth,it.im.naturalHeight,'image/jpeg'),'image/jpeg',.92),img=await doc.embedJpg(new Uint8Array(await b.arrayBuffer()));let pw,ph;
+   if(sz==='fit'){pw=img.width+2*m;ph=img.height+2*m}else{[pw,ph]=sz==='a4'?[595.28,841.89]:[612,792];if(img.width>img.height)[pw,ph]=[ph,pw]}
+   const pg=doc.addPage([pw,ph]),s=Math.min((pw-2*m)/img.width,(ph-2*m)/img.height),w=img.width*s,h=img.height*s;pg.drawImage(img,{x:(pw-w)/2,y:(ph-h)/2,width:w,height:h})}
+  download(new Blob([await doc.save()],{type:'application/pdf'}),'images.pdf');toast('PDF created')})};
+});
+
+T('merge-pdf','pdf','🧷','Merge PDF','Join several PDF files into one document.','pdf merge combine join files','Add two or more PDFs, set their order with the arrows, then press Merge.',el=>{
+ const items=[];el.innerHTML=dz('f','application/pdf',1)+`<ul class="files" id="ls"></ul>${btn('go','Merge PDFs','primary')}`;
+ const paint=reorder($('#ls',el),items,f=>f.name+' ('+bytes(f.size)+')');
+ bindDrop(el,'f',fs=>{fs.filter(f=>f.type==='application/pdf'||/\.pdf$/i.test(f.name)).forEach(f=>items.push(f));paint()});
+ $('#go',el).onclick=function(){busy(this,async()=>{if(items.length<2)throw new Error('Add at least two PDF files');const{PDFDocument}=await pdfLib(),out=await PDFDocument.create();
+  for(const f of items){let src;try{src=await PDFDocument.load(await f.arrayBuffer())}catch(e){throw new Error('Could not read "'+f.name+'" (it may be encrypted or damaged)')}(await out.copyPages(src,src.getPageIndices())).forEach(p=>out.addPage(p))}
+  download(new Blob([await out.save()],{type:'application/pdf'}),'merged.pdf');toast('Merged '+items.length+' PDFs')})};
+});
+
+T('split-pdf','pdf','✂️','Split / Extract PDF Pages','Extract or delete pages from a PDF.','pdf split extract pages delete remove range','Choose a PDF, enter pages such as 1-3, 5, 8- and choose whether to keep or delete them.',el=>{
+ let doc=null,nm='';el.innerHTML=dz('f','application/pdf')+`<div id="ui" hidden><p id="info" class="ok"></p>${fld('rg','Pages','placeholder="e.g. 1-3, 5, 8-"','Use commas for separate pages and a dash for ranges. "8-" means page 8 to the end.')}${sel('md','Action',[['keep','Keep only these pages'],['del','Delete these pages']])}${btn('go','Create PDF','primary')}</div>`;
+ bindDrop(el,'f',async fs=>{const f=fs[0];if(!f)return;try{const{PDFDocument}=await pdfLib();doc=await PDFDocument.load(await f.arrayBuffer());nm=f.name;$('#info',el).textContent=f.name+' – '+doc.getPageCount()+' pages';$('#ui',el).hidden=false}catch(e){doc=null;toast('Could not read this PDF (it may be encrypted or damaged)')}});
+ $('#go',el).onclick=function(){busy(this,async()=>{const n=doc.getPageCount(),sel2=[];
+  for(const part of val(el,'rg').split(',')){const p=part.trim();if(!p)continue;const m=/^(\d*)\s*-\s*(\d*)$/.exec(p);let a,b;if(m){a=m[1]?+m[1]:1;b=m[2]?+m[2]:n}else if(/^\d+$/.test(p))a=b=+p;else throw new Error('Invalid range "'+p+'"');if(a<1||b>n||a>b)throw new Error('Pages must be between 1 and '+n+' ("'+p+'")');for(let k=a;k<=b;k++)if(!sel2.includes(k))sel2.push(k)}
+  if(!sel2.length)throw new Error('Enter at least one page');const keep=val(el,'md')==='keep'?sel2:Array.from({length:n},(_,i)=>i+1).filter(x=>!sel2.includes(x));
+  if(!keep.length)throw new Error('That would remove every page');const{PDFDocument}=await pdfLib(),o=await PDFDocument.create();(await o.copyPages(doc,keep.map(x=>x-1))).forEach(p=>o.addPage(p));
+  download(new Blob([await o.save()],{type:'application/pdf'}),baseName(nm)+'-pages.pdf');toast('Created PDF with '+keep.length+' page(s)')})};
+});
+
+T('text-to-pdf','pdf','📃','Text to PDF','Turn typed or pasted text into a PDF.','pdf text convert document create notes','Type or paste text, choose a font size and press Create PDF. Characters outside basic Latin may appear as "?".',el=>{
+ el.innerHTML=fld('ti','Title (optional)','maxlength="100"')+area('tx','Text','',10)+`<div class="grid2">${sel('fs','Font size',['10','11','12','14','16'])}</div>${btn('go','Create PDF','primary')}`;$('#fs',el).value='12';
+ $('#go',el).onclick=function(){busy(this,async()=>{const text=val(el,'tx').replace(/\r/g,'').replace(/\t/g,'    ');if(!text.trim())throw new Error('Enter some text first');
+  const{PDFDocument,StandardFonts,rgb}=await pdfLib(),doc=await PDFDocument.create(),font=await doc.embedFont(StandardFonts.Helvetica),bold=await doc.embedFont(StandardFonts.HelveticaBold);
+  const W=595.28,H=841.89,M=56,size=+val(el,'fs'),maxW=W-2*M,cache={};
+  const safe=(f,s)=>{let o='';for(const ch of s){const k=(f===bold?'b':'r')+ch;if(!(k in cache)){try{f.encodeText(ch);cache[k]=ch}catch(e){cache[k]='?'}}o+=cache[k]}return o};
+  const wrap=(t,f,sz)=>{const L=[];for(const para of safe(f,t).split('\n')){if(!para.trim()){L.push('');continue}let line='';for(const w of para.split(' ')){let word=w;const test=line?line+' '+word:word;if(f.widthOfTextAtSize(test,sz)<=maxW){line=test;continue}if(line)L.push(line);while(f.widthOfTextAtSize(word,sz)>maxW){let k=word.length;while(k>1&&f.widthOfTextAtSize(word.slice(0,k),sz)>maxW)k--;L.push(word.slice(0,k));word=word.slice(k)}line=word}L.push(line)}return L};
+  const lines=[],title=val(el,'ti').trim();if(title){wrap(title,bold,size*1.6).forEach(t=>lines.push({t,f:bold,s:size*1.6}));lines.push({t:'',f:font,s:size})}wrap(text,font,size).forEach(t=>lines.push({t,f:font,s:size}));
+  const pages=[];let pg=null,y=0;for(const l of lines){const lh=l.s*1.45;if(!pg||y-lh<M){pg=doc.addPage([W,H]);pages.push(pg);y=H-M}if(l.t)pg.drawText(l.t,{x:M,y:y-l.s,size:l.s,font:l.f,color:rgb(.08,.09,.17)});y-=lh}
+  pages.forEach((p,i)=>p.drawText((i+1)+' / '+pages.length,{x:W/2-18,y:28,size:9,font,color:rgb(.4,.4,.4)}));
+  download(new Blob([await doc.save()],{type:'application/pdf'}),(title?title.replace(/[^\w\- ]+/g,'').trim()||'document':'document')+'.pdf');toast('PDF created')})};
+});
+
+/* ---------- GENERATORS ---------- */
+T('password-generator','gen','🔑','Password Generator','Strong random passwords using your browser\'s secure random source.','password generator random secure strong passphrase','Set the length and character types. A new password is generated automatically; copy it with one tap. Nothing is sent anywhere.',el=>{
+ el.innerHTML=`<div class="out-box mono" id="pw" aria-label="Generated password"></div><div class="meter" aria-hidden="true"><span id="mt"></span></div><p id="sl" class="muted" aria-live="polite"></p><div class="btn-row">${btn('cp','Copy','primary')}${btn('rg','Regenerate')}</div><div class="field"><label for="ln">Length: <output id="lv">16</output></label><input type="range" id="ln" min="4" max="64" value="16"></div><div class="checks">${chk('up','Uppercase A–Z',1)}${chk('lo','Lowercase a–z',1)}${chk('di','Numbers 0–9',1)}${chk('sy','Symbols !@#$',1)}${chk('am','Avoid look-alikes (Il1O0o)')}</div>`;
+ const gen=()=>{const L=+val(el,'ln'),am=$('#am',el).checked,strip=s=>am?s.replace(/[Il1O0o]/g,''):s;$('#lv',el).textContent=L;
+  const sets=[['up','ABCDEFGHIJKLMNOPQRSTUVWXYZ'],['lo','abcdefghijklmnopqrstuvwxyz'],['di','0123456789'],['sy','!@#$%^&*()-_=+[]{};:,.?']].filter(s=>$('#'+s[0],el).checked).map(s=>strip(s[1]));
+  if(!sets.length){$('#pw',el).textContent='Select at least one character type';$('#sl',el).textContent='';$('#mt',el).style.width='0';return}
+  const pool=sets.join('');const c=sets.map(s=>s[rnd(s.length)]);while(c.length<L)c.push(pool[rnd(pool.length)]);const pw=shuffle(c).slice(0,L).join('');$('#pw',el).textContent=pw;
+  const bits=L*Math.log2(pool.length),lv=bits<40?['Weak','#dc2626',25]:bits<60?['Fair','#d97706',50]:bits<80?['Strong','#16a34a',75]:['Very strong','#0891b2',100];
+  $('#mt',el).style.cssText='width:'+lv[2]+'%;background:'+lv[1];$('#sl',el).textContent=lv[0]+' · about '+Math.round(bits)+' bits of entropy'};
+ el.addEventListener('input',gen);el.addEventListener('change',gen);$('#rg',el).onclick=gen;$('#cp',el).onclick=()=>{const p=$('#pw',el).textContent;if(p&&!/^Select/.test(p))copyText(p)};gen();
+});
+
+T('qr-code-generator','gen','▦','QR Code Generator','Create QR codes for links and text; download PNG or SVG.','qr code generator link url text barcode','Enter a link or text, adjust colors and size, then download the QR code as PNG or SVG.',el=>{
+ let svg='',tm;
+ el.innerHTML=area('t','Text or URL','',3)+`<div class="grid2">${sel('sz','Size',[['256','256 px'],['384','384 px'],['512','512 px'],['768','768 px']])}${sel('ec','Error correction',[['L','Low'],['M','Medium'],['Q','Quartile'],['H','High']])}${sel('m','Quiet zone',['0','2','4','6'])}<div class="field"><label for="fg">Foreground</label><input type="color" id="fg" value="#000000"></div><div class="field"><label for="bg">Background</label><input type="color" id="bg" value="#ffffff"></div></div><p id="msg" class="muted" role="status"></p><div class="preview" id="pv" hidden><canvas id="cv" role="img" aria-label="QR code"></canvas></div><div class="btn-row" id="dls" hidden>${btn('dp','Download PNG','primary')}${btn('ds','Download SVG')}</div>`;
+ $('#sz',el).value='384';$('#ec',el).value='M';$('#m',el).value='4';$('#t',el).value=location.href.split('#')[0].startsWith('http')?location.href.split('#')[0]:'';
+ const gen=async()=>{const t=val(el,'t'),msg=$('#msg',el);if(!t){msg.textContent='Enter some text or a link to create a QR code.';$('#pv',el).hidden=$('#dls',el).hidden=true;return}
+  let q;try{const lib=await loadScript('https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js').then(()=>window.qrcode);if(!lib)throw new Error('QR library failed to load');try{lib.stringToBytes=lib.stringToBytesFuncs['UTF-8']}catch(e){}q=lib(0,val(el,'ec'));q.addData(t);q.make()}catch(e){msg.textContent=/library|connection/i.test(e.message)?e.message:'That is too much text for a QR code. Try shorter text or lower error correction.';$('#pv',el).hidden=$('#dls',el).hidden=true;return}
+  const n=q.getModuleCount(),m=+val(el,'m'),tot=n+2*m,cell=Math.max(1,Math.floor(+val(el,'sz')/tot)),cv=$('#cv',el),fg=val(el,'fg'),bg=val(el,'bg');cv.width=cv.height=cell*tot;const x=cv.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,cv.width,cv.height);x.fillStyle=fg;let d='';
+  for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c)){x.fillRect((c+m)*cell,(r+m)*cell,cell,cell);d+='M'+(c+m)+' '+(r+m)+'h1v1h-1z'}
+  svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${tot} ${tot}" shape-rendering="crispEdges"><rect width="${tot}" height="${tot}" fill="${bg}"/><path d="${d}" fill="${fg}"/></svg>`;msg.textContent='';$('#pv',el).hidden=$('#dls',el).hidden=false};
+ const sched=()=>{clearTimeout(tm);tm=setTimeout(gen,250)};el.addEventListener('input',sched);el.addEventListener('change',sched);gen();
+ $('#dp',el).onclick=async()=>{try{download(await toBlob($('#cv',el),'image/png'),'qrcode.png')}catch(e){toast(e.message)}};
+ $('#ds',el).onclick=()=>{if(svg)download(new Blob([svg],{type:'image/svg+xml'}),'qrcode.svg')};
+});
+
+T('uuid-generator','gen','🆔','UUID Generator','Generate random version 4 UUIDs.','uuid guid generator random unique id','Choose how many UUIDs you need and press Generate.',el=>{
+ el.innerHTML=`<div class="grid2">${fld('n','How many (1–100)',NUM+' min="1" max="100" step="1" value="5"')}</div><div class="checks">${chk('uc','Uppercase')}${chk('nh','Remove hyphens')}</div><div class="btn-row">${btn('g','Generate','primary')}<button type="button" class="btn" data-copy="#o">Copy all</button></div>`+area('o','UUIDs','readonly class="mono"',8);
+ const one=()=>{if(crypto.randomUUID)return crypto.randomUUID();const b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;const h=[...b].map(x=>pad(x.toString(16)));return h.slice(0,4).join('')+'-'+h.slice(4,6).join('')+'-'+h.slice(6,8).join('')+'-'+h.slice(8,10).join('')+'-'+h.slice(10).join('')};
+ const gen=()=>{const n=Math.min(100,Math.max(1,parseInt(val(el,'n'))||1));let l=Array.from({length:n},one);if($('#uc',el).checked)l=l.map(x=>x.toUpperCase());if($('#nh',el).checked)l=l.map(x=>x.replace(/-/g,''));$('#o',el).value=l.join('\n')};
+ $('#g',el).onclick=gen;gen();
+});
+
+T('hash-generator','gen','#️⃣','Hash Generator (SHA)','SHA-1, SHA-256, SHA-384 and SHA-512 for text or files.','hash sha256 sha512 sha1 checksum digest file','Type text or choose a file. Hashes are computed locally in your browser.',el=>{
+ el.innerHTML=area('t','Text','',4)+`<div class="field"><label for="fl">Or choose a file</label><input type="file" id="fl"></div><div id="o"></div>`;let tok=0;
+ const hex=b=>[...new Uint8Array(b)].map(x=>pad(x.toString(16))).join('');
+ const run=async buf=>{const my=++tok;if(!(window.crypto&&crypto.subtle)){out(el,'o','<p class="err">Hashing needs a secure (HTTPS) page.</p>');return}
+  const r=[];for(const a of['SHA-1','SHA-256','SHA-384','SHA-512'])r.push([a,hex(await crypto.subtle.digest(a,buf))]);if(my!==tok)return;
+  out(el,'o',r.map(x=>`<div class="panel" style="margin-bottom:10px"><strong>${x[0]}</strong><div class="mono" style="word-break:break-all;margin:6px 0">${x[1]}</div><button type="button" class="btn sm" data-copy-text="${x[1]}">Copy</button></div>`).join(''))};
+ $('#t',el).addEventListener('input',()=>{$('#fl',el).value='';run(new TextEncoder().encode(val(el,'t')))});
+ $('#fl',el).addEventListener('change',async e=>{const f=e.target.files[0];if(f){$('#t',el).value='';try{run(await f.arrayBuffer())}catch(x){toast('Could not read the file')}}});
+ run(new TextEncoder().encode(''));
+});
+
+T('random-number-generator','gen','🎲','Random Number Generator','Random integers in any range, with or without repeats.','random number generator dice lottery pick integer','Set the minimum, maximum and how many numbers you want, then press Generate.',el=>{
+ el.innerHTML=`<div class="grid2">${fld('a','Minimum',NUM+' step="1" value="1"')}${fld('b','Maximum',NUM+' step="1" value="100"')}${fld('n','How many (1–1000)',NUM+' step="1" min="1" max="1000" value="5"')}</div><div class="checks">${chk('u','Unique numbers (no repeats)')}</div><div class="btn-row">${btn('g','Generate','primary')}<button type="button" class="btn" data-copy="#o">Copy</button></div><div class="out-box mono" id="o" aria-live="polite">—</div>`;
+ const pick=(a,r)=>r<=4294967296?a+rnd(r):a+Math.floor(Math.random()*r);
+ $('#g',el).onclick=()=>{const a=Math.round(num(el,'a')),b=Math.round(num(el,'b')),n=Math.round(num(el,'n')),o=$('#o',el);
+  if(![a,b,n].every(isFinite)||b<a||n<1||n>1000){o.innerHTML='<span class="err">Enter a valid range and count (1–1000).</span>';return}
+  const r=b-a+1,u=$('#u',el).checked;if(u&&n>r){o.innerHTML='<span class="err">Not enough unique numbers in that range.</span>';return}
+  const res=[];if(u){const s=new Set();while(s.size<n)s.add(pick(a,r));res.push(...s)}else for(let i=0;i<n;i++)res.push(pick(a,r));o.textContent=res.join(', ')};
+ $('#g',el).click();
+});
+
+/* ================= TUTORIALS & VIDEOS ================= */
+const GUIDES=[
+ ['image-compressor','How to compress an image',['Open the Image Compressor.','Choose or drop your photo.','Lower the quality slider until the preview size looks right.','Press Download.']],
+ ['merge-pdf','How to merge PDF files',['Open Merge PDF and add your files.','Use the arrows to set the order.','Press Merge PDFs.','Your merged file downloads automatically.']],
+ ['password-generator','How to make a strong password',['Open the Password Generator.','Set the length to 16 or more.','Keep all character types selected.','Copy it into your password manager.']],
+ ['qr-code-generator','How to create a QR code',['Open the QR Code Generator.','Paste your link or text.','Pick colors and size.','Download as PNG or SVG.']],
+ ['emi-calculator','How to calculate a loan EMI',['Open the Loan EMI Calculator.','Enter the amount, interest rate and tenure.','Read the monthly EMI and total interest.','Try other tenures to compare.']],
+ ['unit-converter','How to convert units',['Open the Unit Converter.','Choose a category such as Length.','Enter a value and pick From and To units.','Use Swap to reverse the conversion.']]];
+const guideCard=g=>`<article class="guide"><h3>${esc(g[1])}</h3><ol>${g[2].map(s=>`<li>${esc(s)}</li>`).join('')}</ol><a class="btn sm primary" href="#/tool/${g[0]}">Open tool</a></article>`;
+
+/* Add permanent videos for all visitors here: {id:'YOUTUBE_VIDEO_ID',title:'Video title'} */
+const VIDEOS=[];
+let userV=[];try{userV=JSON.parse(store.get('stb-videos')||'[]')}catch(e){}
+const ytId=u=>{const m=/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/.exec(u);return m?m[1]:(/^[\w-]{11}$/.test(u.trim())?u.trim():null)};
+function renderVideos(){const all=VIDEOS.map(v=>({...v,own:0})).concat(userV.map((v,i)=>({...v,own:1,i})));
+ $('#vgrid').innerHTML=all.length?all.map(v=>`<article class="vcard"><button class="vthumb" type="button" data-v="${esc(v.id)}" data-t="${esc(v.title)}" aria-label="Play video: ${esc(v.title)}"><img loading="lazy" src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt=""><span class="play" aria-hidden="true">▶</span></button><div class="vbody"><h3>${esc(v.title)}</h3>${v.own?`<button class="btn sm" type="button" data-rm="${v.i}">Remove</button>`:''}</div></article>`).join(''):'<div class="empty" style="grid-column:1/-1">No videos yet. Paste a YouTube link above to add your first video.</div>';
+ $$('.vthumb img').forEach(i=>i.addEventListener('error',()=>i.remove()))}
+$('#vgrid').addEventListener('click',e=>{const t=e.target.closest('.vthumb');
+ if(t){const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+t.dataset.v+'?autoplay=1&rel=0';f.title=t.dataset.t;f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';t.replaceWith(f);return}
+ const r=e.target.closest('[data-rm]');if(r){userV.splice(+r.dataset.rm,1);store.set('stb-videos',JSON.stringify(userV));renderVideos()}});
+$('#v-add').onclick=()=>{const id=ytId($('#v-url').value.trim());if(!id)return toast('Please paste a valid YouTube link');userV.push({id,title:$('#v-title').value.trim()||'YouTube video'});store.set('stb-videos',JSON.stringify(userV));$('#v-url').value='';$('#v-title').value='';renderVideos();toast('Video added')};
+
+/* ================= UI: GRID, SEARCH, ROUTER ================= */
+const state={q:'',cat:'all'};let cleanup=null,curView='home';
+const V={home:$('#view-home'),tool:$('#view-tool'),videos:$('#view-videos'),about:$('#view-about')};
+const BASE_TITLE=document.title,BASE_DESC=$('meta[name=description]').content;
+const card=t=>`<a class="tcard" href="#/tool/${t.id}"><span class="ticon" style="--c:${CATS[t.cat][2]}" aria-hidden="true">${t.icon}</span><span><h3>${esc(t.name)}</h3><p>${esc(t.desc)}</p><span class="tag">${CATS[t.cat][0]}</span></span></a>`;
+function renderChips(){$('#chips').innerHTML=[['all','All tools']].concat(Object.keys(CATS).map(k=>[k,CATS[k][1]+' '+CATS[k][0]])).map(c=>`<button type="button" class="chip" data-cat="${c[0]}" aria-pressed="${state.cat===c[0]}">${c[1]}</button>`).join('')}
+function renderGrid(){renderChips();const terms=state.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+ const list=TOOLS.filter(t=>(state.cat==='all'||t.cat===state.cat)&&terms.every(w=>(t.name+' '+t.desc+' '+t.kw+' '+CATS[t.cat][0]).toLowerCase().includes(w)));
+ $('#toolGrid').innerHTML=list.length?list.map(card).join(''):'<div class="empty" style="grid-column:1/-1">No tools match your search. Try a different word, like "pdf" or "convert".</div>';
+ $('#resultCount').textContent='Showing '+list.length+' of '+TOOLS.length+' tools'}
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(b){state.cat=b.dataset.cat;renderGrid()}});
+$('#q').addEventListener('input',e=>{state.q=e.target.value;if(curView!=='home')location.hash='#/';else renderGrid()});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)){e.preventDefault();$('#q').focus()}if(e.key==='Escape'){$('#dd').classList.remove('open');$('#ddBtn').setAttribute('aria-expanded','false')}});
+
+function setMeta(title,desc){document.title=title;$('meta[name=description]').setAttribute('content',desc);const p=$('meta[property="og:title"]');if(p)p.setAttribute('content',title)}
+function route(){
+ const parts=location.hash.replace(/^#\/?/,'').split('/'),n=parts[0],arg=decodeURIComponent(parts[1]||'');
+ if(cleanup){try{cleanup()}catch(e){}cleanup=null}urls.splice(0).forEach(u=>URL.revokeObjectURL(u));
+ let view='home',title=BASE_TITLE,desc=BASE_DESC,scrollTools=false;
+ if(n==='tool'&&BY[arg]){view='tool';const t=BY[arg],c=CATS[t.cat];title=t.name+' – Free Online Tool | SmartToolBox';desc=t.desc+' Free, private and runs in your browser.';
+  $('#toolTitle').textContent=t.name;$('#toolDesc').textContent=t.desc;$('#toolIcon').textContent=t.icon;$('#toolIcon').style.setProperty('--c',c[2]);$('#crumbName').textContent=t.name;
+  const cc=$('#crumbCat');cc.textContent=c[0];cc.href='#/category/'+t.cat;$('#toolHelp').textContent=t.help;
+  $('#toolRelated').innerHTML=TOOLS.filter(x=>x.cat===t.cat&&x.id!==t.id).slice(0,3).map(card).join('');
+  const root=$('#toolRoot');root.innerHTML='';try{cleanup=t.render(root)||null}catch(e){root.innerHTML='<p class="err">Sorry, this tool failed to load: '+esc(e.message)+'</p>'}}
+ else if(n==='videos'){view='videos';title='Videos & Tutorials – SmartToolBox';desc='Watch tutorials and read step-by-step guides for SmartToolBox tools.';renderVideos()}
+ else if(n==='about'){view='about';title='About & Privacy – SmartToolBox';desc='About SmartToolBox and how your data stays private in your browser.'}
+ else{if(n==='category'&&CATS[arg]){state.cat=arg;scrollTools=true}else{if(n==='tools')scrollTools=true;state.cat='all'}renderGrid()}
+ Object.keys(V).forEach(k=>V[k].hidden=k!==view);setMeta(title,desc);
+ $$('[data-nav]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.nav===view&&view!=='tool'));$$('[data-nav]').forEach(a=>{if(a.hasAttribute('aria-current'))a.setAttribute('aria-current','page')});
+ $('#nav').classList.remove('open');$('#burger').setAttribute('aria-expanded','false');$('#dd').classList.remove('open');
+ if(scrollTools)requestAnimationFrame(()=>$('#tools').scrollIntoView());else if(view!==curView||view==='tool'){window.scrollTo(0,0);if(view==='tool')$('#toolTitle').focus({preventScroll:true})}
+ curView=view}
+window.addEventListener('hashchange',route);
+
+/* Header controls */
+const themeBtn=$('#themeBtn');const applyTheme=t=>{document.documentElement.setAttribute('data-theme',t);themeBtn.textContent=t==='dark'?'☀️':'🌙';themeBtn.setAttribute('aria-pressed',t==='dark');themeBtn.setAttribute('aria-label',t==='dark'?'Switch to light mode':'Switch to dark mode')};
+themeBtn.onclick=()=>{const t=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';applyTheme(t);store.set('stb-theme',t)};
+applyTheme(document.documentElement.getAttribute('data-theme')||'light');
+$('#burger').onclick=()=>{const o=$('#nav').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o);$('#burger').setAttribute('aria-label',o?'Close menu':'Open menu')};
+$('#ddBtn').onclick=e=>{e.stopPropagation();const o=$('#dd').classList.toggle('open');$('#ddBtn').setAttribute('aria-expanded',o)};
+document.addEventListener('click',e=>{if(!e.target.closest('#dd')){$('#dd').classList.remove('open');$('#ddBtn').setAttribute('aria-expanded','false')}});
+$('#skip').onclick=e=>{e.preventDefault();$('#main').focus()};$('#toTop').onclick=e=>{e.preventDefault();window.scrollTo(0,0)};
+
+/* Static content built from the registry */
+$('#ddMenu').innerHTML=Object.keys(CATS).map(k=>`<a href="#/category/${k}">${CATS[k][1]} ${CATS[k][0]}</a>`).join('');
+$('#footCats').innerHTML=Object.keys(CATS).map(k=>`<li><a href="#/category/${k}">${CATS[k][0]}</a></li>`).join('');
+$('#countBadge').textContent=TOOLS.length+' free tools';
+$('#homeGuides').innerHTML=GUIDES.slice(0,3).map(guideCard).join('');$('#allGuides').innerHTML=GUIDES.map(guideCard).join('');
+$('#yr').textContent=new Date().getFullYear();
+
+/* SEO: canonical + og:url from the real address (preserves your URL); tool list schema */
+if(location.protocol.startsWith('http')){const base=location.origin+location.pathname;let l=$('link[rel=canonical]');if(!l){l=document.createElement('link');l.rel='canonical';document.head.appendChild(l)}l.href=base;let o=$('meta[property="og:url"]');if(!o){o=document.createElement('meta');o.setAttribute('property','og:url');document.head.appendChild(o)}o.setAttribute('content',base);
+ const ld=document.createElement('script');ld.type='application/ld+json';ld.textContent=JSON.stringify({'@context':'https://schema.org','@type':'ItemList',name:'SmartToolBox tools',itemListElement:TOOLS.map((t,i)=>({'@type':'ListItem',position:i+1,name:t.name,url:base+'#/tool/'+t.id}))});document.head.appendChild(ld)}
+
+route();
+})();
 </script>
 </body>
 </html>
